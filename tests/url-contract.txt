@@ -26,6 +26,7 @@
 /este-privacy/ page
 /este-terms/ page
 /gravitas-privacy/ page
+/gravitas-terms/ page
 /flindex-privacy/ page
 /flindex-terms/ page
 /irina-privacy/ page
