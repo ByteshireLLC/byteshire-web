@@ -7,9 +7,7 @@
 // copies everything in them except the index.html pages, which Astro renders
 // from their front matter (see src/content.config.ts).
 //
-// Symlinks are followed: b/<slug>/board.discboardboard is a symlink to the
-// real board file, and the built site must serve the file itself, because
-// Discboard 1.3.1 downloads it from that path.
+// Symlinks are followed, so a linked file is served as the file itself.
 import { cp, readdir, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";

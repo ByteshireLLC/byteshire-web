@@ -8,7 +8,7 @@
 # Why they matter: the legal pages are linked from App Store listings and the
 # apps' paywalls; the campaign short links are in live social posts and bios;
 # the board file and wallpaper are downloaded by the Discboard app; the
-# association file powers Discboard's Universal Links for /b/* and /share.
+# association file powers Discboard's Universal Links for /discboards/*, /b/* and /share.
 
 / page
 /discboard/ page
@@ -41,7 +41,6 @@
 /discboard/bluesky/ redirect
 /discboard/reddit/ redirect
 /b/american-classical/ redirect
-/b/american-classical/board.discboardboard file
 
 /discboards/american-classical/ page
 /discboards/american-classical/board.discboardboard file
