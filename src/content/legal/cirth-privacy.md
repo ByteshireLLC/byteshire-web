@@ -4,7 +4,7 @@ kind: privacy
 title: Cirth Privacy Policy
 description: How Cirth handles your information — it edits Markdown files you already have, and sends nothing to us.
 effective: 2026-07-28
-updated: 2026-11-22
+updated: 2026-12-11
 ---
 
 Cirth is made by Byteshire LLC ("we," "us"). This policy explains what happens to your information when you use the Cirth app on iPhone, iPad, and Mac.
@@ -25,7 +25,7 @@ Cirth does **not** keep its own copy of your documents. Your edits are written b
 
 What Cirth stores on your device is small:
 
-- **Your preferences,** such as line spacing, theme, and where the document outline appears.
+- **Your preferences,** such as line spacing, theme, where the document outline appears, and whether books may load content from the web.
 - **The system's record of which documents you had open,** so they can reopen. On a Mac that includes the security-scoped bookmarks macOS uses to restore access to a file you opened before.
 - **Where you stopped reading** each document, its reading mode and its folded headings. This is shared on your device with other Byteshire apps you install, such as Flindex, so a document opens at the same place in each.
 - **The names of the tags** your documents use, so every Byteshire app on the device offers the same tags.
@@ -49,6 +49,7 @@ Cirth contacts the internet only when a document or an action of yours calls for
 
 - **Remote images.** If a document refers to an image by its web address, Cirth loads it from the server that hosts it, so it can be shown. If you add a picture from the web to a Cirth document, Cirth downloads it from that server and saves it inside the document.
 - **YouTube videos.** If a document links to a YouTube video, Cirth shows its poster image, and loads YouTube's player only when you press play. The player comes from youtube-nocookie.com, run by Google, under Google's privacy policy.
+- **Web content in books, only if you allow it.** An EPUB book can point to pictures, fonts or styles on the web. Cirth doesn't load them unless you say so: the first time you open a book, Cirth asks, and you can change your answer in Settings at any time. If you allow it, Cirth loads them from the servers that host them, and those servers can see that the book was opened. If you don't, a book shows only what's inside it.
 - **iCloud,** for the sync described above.
 - **Purchases.** Cirth Unlock is sold through Apple's App Store, which handles payment. We receive no payment information and do not learn who you are.
 
