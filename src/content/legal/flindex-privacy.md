@@ -4,7 +4,7 @@ kind: privacy
 title: Flindex Privacy Policy
 description: How Flindex handles your information — it builds a private search index of your own files and keeps it under your control.
 effective: 2026-07-18
-updated: 2026-07-28
+updated: 2026-12-11
 ---
 
 Flindex is made by Byteshire LLC ("we," "us"). This policy explains what happens to your information when you use the Flindex app on iPhone, iPad, and Mac.
@@ -48,7 +48,11 @@ If you send something to Flindex from another app's share sheet, the shared file
 
 ## No analytics or tracking
 
-Flindex contains no third-party analytics, advertising, or tracking software. It makes no network requests to Byteshire — there is no Byteshire server to make them to — and searching runs entirely on your device, offline. Flindex's only network activity is with Apple's iCloud, within your own account: syncing your private index between your devices, and downloading a file from iCloud Drive when you open one that isn't on this device yet or when you have asked Flindex to keep a folder available.
+Flindex contains no third-party analytics, advertising, or tracking software. It makes no network requests to Byteshire — there is no Byteshire server to make them to — and searching runs entirely on your device, offline. Flindex's network activity is with Apple's iCloud, within your own account: syncing your private index between your devices, and downloading a file from iCloud Drive when you open one that isn't on this device yet or when you have asked Flindex to keep a folder available. Books are the one exception, and only if you allow it, as the next section explains.
+
+## Web content in books, only if you allow it
+
+An EPUB book can point to pictures, fonts or styles on the web. Flindex doesn't load them unless you say so: the first time you open a book, Flindex asks, and you can change your answer in Settings at any time. If you allow it, Flindex loads them from the servers that host them, and those servers can see that the book was opened. If you don't, a book shows only what's inside it.
 
 ## Children
 
