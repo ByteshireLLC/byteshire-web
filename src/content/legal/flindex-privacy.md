@@ -4,14 +4,14 @@ kind: privacy
 title: Flindex Privacy Policy
 description: How Flindex handles your information — it builds a private search index of your own files and keeps it under your control.
 effective: 2026-07-18
-updated: 2026-12-11
+updated: 2026-12-28
 ---
 
 Flindex is made by Byteshire LLC ("we," "us"). This policy explains what happens to your information when you use the Flindex app on iPhone, iPad, and Mac.
 
 ## The short version
 
-**Flindex does not collect your personal data.** We have no servers, no user accounts, no analytics, no advertising, and no tracking. Flindex reads the files in folders you choose so it can build a fast, private search index of what's inside them — and that index stays on your device and, through Apple's iCloud, in your own private iCloud account, which only you can access. Flindex also lets you organize and edit those files, but every such change is one you ask for, made to the file where it already lives. We never see your files or your index.
+**Flindex does not collect your personal data.** We have no servers, no user accounts, no analytics, no advertising, and no tracking. Flindex reads the files in folders you choose so it can build a fast, private search index of what's inside them — and that index stays on your device and, through Apple's iCloud, in your own private iCloud account, which only you can access. Flindex also lets you organize and edit those files, but every such change is one you ask for, made to the file where it already lives. We never see your files, your index, or your purchases.
 
 ## What Flindex reads, and why
 
@@ -48,11 +48,28 @@ If you send something to Flindex from another app's share sheet, the shared file
 
 ## No analytics or tracking
 
-Flindex contains no third-party analytics, advertising, or tracking software. It makes no network requests to Byteshire — there is no Byteshire server to make them to — and searching runs entirely on your device, offline. Flindex's network activity is with Apple's iCloud, within your own account: syncing your private index between your devices, and downloading a file from iCloud Drive when you open one that isn't on this device yet or when you have asked Flindex to keep a folder available. Books are the one exception, and only if you allow it, as the next section explains.
+Flindex contains no third-party analytics, advertising, or tracking software. It makes no network requests to Byteshire — there is no Byteshire server to make them to — and searching runs entirely on your device, offline. Flindex goes online in two ways. It uses Apple's iCloud, within your own account, to sync your private index between your devices and to download files from iCloud Drive that aren't on this device yet. It also connects directly to other websites and services for the features described in the next section.
+
+## When Flindex connects to other websites
+
+Some features need the web. Flindex then connects directly from your device to the site involved, never through us. As with any visit to a website, that site can see your IP address and what was requested, and its own privacy policy applies.
+
+- **Saving articles, posts, and videos.** When you save a link, Flindex loads that page and downloads its text and pictures into a document in your folder. Redownloading a saved article does the same again.
+- **Opening documents and links.** A document can contain pictures that live on the web, and Flindex loads them from the sites that host them when it shows the document. A saved YouTube video shows its picture from YouTube and plays in YouTube's own player. Opening a saved web link loads that page.
+- **Signing in to a site.** You can choose to sign in to some sites so that Flindex can save what your account can read. The sign-in is kept on your device and is sent only to that site. We never see it, and you can sign out in Settings.
+- **Cloning a git repository.** Flindex connects to the server you name to copy the repository and to check for updates when you ask. If you give it an access token, the token is kept in your device's Keychain and is sent only to that server.
 
 ## Web content in books, only if you allow it
 
 An EPUB book can point to pictures, fonts or styles on the web. Flindex doesn't load them unless you say so: the first time you open a book, Flindex asks, and you can change your answer in Settings at any time. If you allow it, Flindex loads them from the servers that host them, and those servers can see that the book was opened. If you don't, a book shows only what's inside it.
+
+## Summaries
+
+Flindex Premium can write a summary of a document, either when you ask or automatically when you save an article or a video. Apple's language model writes it on your device, and the summary is saved in the document itself. We never receive the document or the summary.
+
+## Purchases
+
+Flindex Premium is sold as an auto-renewing subscription processed entirely by Apple through the App Store. Byteshire never receives or stores your name, payment method, or any billing information. The app only learns from Apple whether your subscription is active.
 
 ## Children
 
