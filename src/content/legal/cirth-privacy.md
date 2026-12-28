@@ -4,7 +4,7 @@ kind: privacy
 title: Cirth Privacy Policy
 description: How Cirth handles your information — it edits Markdown files you already have, and sends nothing to us.
 effective: 2026-07-28
-updated: 2026-12-11
+updated: 2026-12-28
 ---
 
 Cirth is made by Byteshire LLC ("we," "us"). This policy explains what happens to your information when you use the Cirth app on iPhone, iPad, and Mac.
@@ -48,16 +48,21 @@ The text of your documents, their pictures, and their highlights and notes never
 Cirth contacts the internet only when a document or an action of yours calls for it, and never contacts Byteshire:
 
 - **Remote images.** If a document refers to an image by its web address, Cirth loads it from the server that hosts it, so it can be shown. If you add a picture from the web to a Cirth document, Cirth downloads it from that server and saves it inside the document.
+- **Saving web pages and videos.** When you give Cirth a link to save, it loads that page and downloads its text and pictures into a new document of yours. For a YouTube video, it gets the video's details and transcript from YouTube. Cirth loads the page as a visitor: it isn't signed in to any site, and it keeps no cookies afterward. When you share a page from Safari instead, Safari gives Cirth the page as you see it, including a page you are signed in to, and Cirth then downloads its pictures from the sites that host them. Cirth never receives your passwords.
 - **YouTube videos.** If a document links to a YouTube video, Cirth shows its poster image, and loads YouTube's player only when you press play. The player comes from youtube-nocookie.com, run by Google, under Google's privacy policy.
 - **Web content in books, only if you allow it.** An EPUB book can point to pictures, fonts or styles on the web. Cirth doesn't load them unless you say so: the first time you open a book, Cirth asks, and you can change your answer in Settings at any time. If you allow it, Cirth loads them from the servers that host them, and those servers can see that the book was opened. If you don't, a book shows only what's inside it.
 - **iCloud,** for the sync described above.
 - **Purchases.** Cirth Unlock is sold through Apple's App Store, which handles payment. We receive no payment information and do not learn who you are.
 
-Those servers see the request, as any website you visit would. None of it passes through Byteshire.
+Those servers see the request and your IP address, as any website you visit would, and their own privacy policies apply. None of it passes through Byteshire.
 
 ## Read Aloud
 
 Read Aloud uses your device's own speech voices. Your document's text is spoken on the device and is not sent anywhere.
+
+## Summaries
+
+With Cirth Unlock, Cirth can write a summary of a document when you ask. Apple's language model writes it on your device, and the summary is saved in the document itself. We never receive the document or the summary.
 
 ## No analytics or tracking
 
