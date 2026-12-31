@@ -24,6 +24,23 @@ def summary(entries):
     return [(entry["version"], entry["blocks"][0]["text"] if entry["blocks"] else None) for entry in entries]
 
 
+class ListingBlocks(unittest.TestCase):
+    def test_a_capitals_line_on_its_own_is_a_heading(self):
+        self.assertEqual(
+            import_app.blocks("Intro.\n\nBUILD ONE\n\n• Mass\n• Spin\n\nTAKE THE TOUR\n\nTurn on Orbit."),
+            [
+                {"type": "p", "text": "Intro."},
+                {"type": "h", "text": "BUILD ONE"},
+                {"type": "ul", "items": ["Mass", "Spin"]},
+                {"type": "h", "text": "TAKE THE TOUR"},
+                {"type": "p", "text": "Turn on Orbit."},
+            ],
+        )
+
+    def test_a_short_line_on_its_own_in_plain_case_stays_a_paragraph(self):
+        self.assertEqual(import_app.blocks("Bug fixes"), [{"type": "p", "text": "Bug fixes"}])
+
+
 class Releases(unittest.TestCase):
     def test_separate_platform_notes_make_one_entry_with_the_iphone_text(self):
         ios, mac = ("Previous — v2.3.1 (iOS, shipped)", "For iPhone."), ("Previous — v2.3.1, Mac (shipped)", "For Mac.")

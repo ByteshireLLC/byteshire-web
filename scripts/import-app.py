@@ -10,7 +10,7 @@ scripts/app-sources.json) and writes:
 
     src/content/listings/<slug>.json   subtitle, promotional text, description blocks
     src/content/releases/<slug>.json   shipped App Store versions and their What's New
-    src/assets/apps/<slug>/            icon, link-preview image, captures/, props/
+    src/assets/apps/<slug>/            icon, link-preview image, captures/, large/, props/
     src/assets/frames/                 Apple device bezels, from Koubou's frame cache
     public/fonts/<slug>/               the app's brand typeface and its license
 
@@ -70,9 +70,12 @@ def blocks(plain):
     out = []
     for chunk in re.split(r"\n\s*\n", plain.strip()):
         lines = [line.rstrip() for line in chunk.splitlines() if line.strip()]
-        # A short first line with no closing punctuation, followed by more text,
-        # is a section heading ("Repeat", "Also in 2.1.1").
-        if len(lines) > 1 and len(lines[0]) <= 48 and not re.search(r"[.!?:,]$", lines[0]):
+        # A short first line with no closing punctuation is a section heading when
+        # more text follows it ("Repeat", "Also in 2.1.1"), or when it stands alone
+        # in capitals ("TAKE THE TOUR").
+        # A list that opens with a short bullet is still a list.
+        short = len(lines[0]) <= 48 and not re.search(r"^• |[.!?:,]$", lines[0])
+        if short and (len(lines) > 1 or lines[0].isupper()):
             out.append({"type": "h", "text": lines.pop(0)})
         paragraph, items = [], []
         for line in lines:
@@ -215,6 +218,10 @@ def main():
     for name, relative in config.get("captures", {}).items():
         resize(assets / relative, art / "captures" / f"{name}.jpg", 1400)
     print(f"wrote {len(config.get('captures', {}))} captures to {(art / 'captures').relative_to(SITE)}")
+    # Art a page shows at or near the full width of a desktop window.
+    for name, relative in config.get("large", {}).items():
+        resize(assets / relative, art / "large" / f"{name}.jpg", 2400)
+    print(f"wrote {len(config.get('large', {}))} large images to {(art / 'large').relative_to(SITE)}")
     for group, patterns in config.get("props", {}).items():
         if group.startswith("_"):
             continue
