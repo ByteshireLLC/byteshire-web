@@ -1,0 +1,270 @@
+---
+// Cirth's landing page (SPEC › Principles › "Every landing page is its own design").
+// The page is a manuscript: one long, quietly set document on paper, with its
+// Markdown marks hanging in the margin in copper. Partway down, the document opens
+// up: a copper seam divides one passage into its typeset form and the plain
+// Markdown it is made from, and moves as the page scrolls or when it is dragged.
+//
+// The marks are drawn by CSS, so they are never read aloud or copied with the text.
+// Listing copy comes from Cirth's MARKETING.md, by section heading, so a renamed
+// section fails the build. The page's own lines live here.
+import { getEntry } from "astro:content";
+import { getImage, Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Device from "../../components/Device.astro";
+import { appStoreURL } from "../../lib/appstore";
+import { listingSections, firstParagraph, firstList } from "../../lib/listing";
+import badge from "../../assets/badges/app-store-black-en-us.svg";
+import ogImage from "../../assets/apps/cirth/og.jpg";
+import mark from "../../assets/apps/cirth/props/brand/md.svg";
+import macReading from "../../assets/apps/cirth/large/mac-reading.jpg";
+import macOutline from "../../assets/apps/cirth/large/mac-outline.jpg";
+import phoneReading from "../../assets/apps/cirth/captures/iphone-reading.jpg";
+import phoneEditing from "../../assets/apps/cirth/captures/iphone-editing.jpg";
+import phoneFind from "../../assets/apps/cirth/captures/iphone-find.jpg";
+import padFormatting from "../../assets/apps/cirth/captures/ipad-formatting.jpg";
+
+const app = (await getEntry("apps", "cirth"))!;
+const listing = (await getEntry("listings", "cirth"))!.data;
+const { section } = listingSections(listing.description);
+const storeURL = appStoreURL(app, "byteshire-web");
+const og = await getImage({ src: ogImage, width: 1200, format: "jpg" });
+
+// The privacy promise is the section's pull quote, and the rest are its checklist.
+const files = firstList(section("YOUR FILES STAY YOUR FILES"));
+const promise = files.find((item) => item.includes("server of ours"));
+if (!promise) throw new Error("Cirth's listing no longer says documents never pass through any server of ours");
+
+const unlock = section("CIRTH UNLOCK");
+const unlockTerms = unlock.findLast((block) => block.type === "p");
+
+const planets = [
+  ["Mercury", "0.387 AU", "88 days", "0"],
+  ["Venus", "0.723 AU", "225 days", "0"],
+  ["Earth", "1.000 AU", "365 days", "1"],
+  ["Mars", "1.524 AU", "687 days", "2"],
+];
+const columns = ["Planet", "Distance", "Year", "Moons"];
+const row = (cells: string[]) => cells.map((cell, i) => cell.padEnd([8, 9, 9, 6][i])).join("| ");
+---
+<Base title="Cirth" description={app.data.summary} app={app} ogImage={new URL(og.src, Astro.site).toString()}>
+  <article class="manuscript">
+    <section class="passage opening" data-mark="#">
+      <h1>Markdown for writers and coders.</h1>
+      <p class="lead">{listing.promotionalText}</p>
+      <div class="get">
+        <a class="store-badge" href={storeURL}><img src={badge.src} width={badge.width} height={badge.height} alt="Download on the App Store"></a>
+        <span class="rune" style={`--mark: url("${mark.src}"); aspect-ratio: ${mark.width} / ${mark.height}`}></span>
+      </div>
+    </section>
+
+    <section class="passage" data-mark="##">
+      <h2>Write the way you read</h2>
+      <ul class="marked">{firstList(section("WRITE THE WAY YOU READ")).map((item) => <li>{item}</li>)}</ul>
+    </section>
+    <div class="plate reading">
+      <Image class="window" src={macReading} widths={[640, 1200, 1800]} sizes="(max-width: 760px) 92vw, 820px" alt="A document about restoring an orrery, open in Cirth on the Mac, with headings, a drawing and a table" />
+      <Device frame="iphone-17-pro-silver-portrait" screens={[phoneEditing]} sizes="(max-width: 760px) 50vw, 240px" alt="The same document being edited in Cirth on iPhone" />
+    </div>
+  </article>
+
+  <section class="seam" data-seam aria-labelledby="seam-title">
+    <div class="leaf typeset">
+      <div class="column">
+        <h2 id="seam-title">Math and tables,<br>from plain text.</h2>
+        <p class="formula">
+          <math display="block">
+            <msup><mi>T</mi><mn>2</mn></msup><mo>=</mo>
+            <mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><msup><mi>a</mi><mn>3</mn></msup></mrow><mrow><mi>G</mi><mi>M</mi></mrow></mfrac>
+          </math>
+        </p>
+        <table>
+          <thead><tr>{columns.map((name) => <th scope="col">{name}</th>)}</tr></thead>
+          <tbody>{planets.map((cells) => <tr>{cells.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="leaf source" aria-hidden="true">
+      <div class="column">
+        <p class="heading"><b>##</b> Math and tables,<br>from plain text.</p>
+        <p class="formula"><b>$$</b> T^2 = \frac&#123;4\pi^2 a^3&#125;&#123;GM&#125; <b>$$</b></p>
+        <pre class="rows" set:text={[row(columns), "--------|----------|----------|-------", ...planets.map(row)].join("\n")} />
+      </div>
+    </div>
+    <div class="line" data-line></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Slide between the finished page and its Markdown" data-range>
+  </section>
+
+  <article class="manuscript">
+    <section class="passage" data-mark="##">
+      <h2>More than text</h2>
+      <ul class="marked">{firstList(section("MORE THAN TEXT")).map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section class="passage" data-mark="##">
+      <h2>Your files stay your files</h2>
+      <blockquote data-mark=">"><p>{promise}.</p></blockquote>
+      <ul class="marked done">{files.filter((item) => item !== promise).map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section class="passage" data-mark="##">
+      <h2>Native on Mac, iPad and iPhone</h2>
+      <p>It is built with the system’s own text engine, and follows each device’s own conventions.</p>
+    </section>
+    <div class="plate native">
+      <Image class="window" src={macOutline} widths={[640, 1200, 1800]} sizes="(max-width: 760px) 92vw, 700px" alt="Cirth on the Mac, with the document's outline in the sidebar" />
+      <Device frame="ipad-pro-13-m4-silver-portrait" screens={[padFormatting]} sizes="(max-width: 760px) 48vw, 330px" alt="Cirth on iPad, with the formatting bar above the keyboard" />
+      <Device frame="iphone-17-pro-silver-portrait" screens={[phoneReading]} sizes="(max-width: 760px) 30vw, 180px" alt="Cirth on iPhone, reading" />
+    </div>
+    <div class="passage continued">
+      <ul class="marked">{firstList(section("BUILT FOR IPHONE, IPAD AND MAC")).map((item) => <li>{item}</li>)}</ul>
+    </div>
+
+    <section class="passage beside" data-mark="##">
+      <div>
+        <h2>Find your way</h2>
+        <ul class="marked">{firstList(section("FIND YOUR WAY")).map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <Device frame="iphone-17-pro-silver-portrait" screens={[phoneFind]} sizes="(max-width: 760px) 56vw, 250px" alt="Finding a word in a document on iPhone, with each match highlighted" />
+    </section>
+
+    <section class="passage" data-mark="##">
+      <h2>Free, with one thing to buy</h2>
+      <p>{firstParagraph(unlock)}</p>
+      <ul class="marked">{firstList(unlock).map((item) => <li>{item}</li>)}</ul>
+      {unlockTerms?.type === "p" && <p>{unlockTerms.text}</p>}
+      <div class="get">
+        <a class="store-badge" href={storeURL}><img src={badge.src} width={badge.width} height={badge.height} alt="Download on the App Store"></a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<script>
+  // The seam follows the scroll until the visitor takes hold of it. With reduced
+  // motion, or no JavaScript, it rests in the middle.
+  const seam = document.querySelector<HTMLElement>("[data-seam]")!;
+  const range = seam.querySelector<HTMLInputElement>("[data-range]")!;
+  const line = seam.querySelector<HTMLElement>("[data-line]")!;
+  const place = (percent: number) => seam.style.setProperty("--seam", `${percent}`);
+  let held = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  range.addEventListener("input", () => {
+    held = true;
+    place(range.valueAsNumber);
+  });
+
+  line.addEventListener("pointerdown", (event) => {
+    held = true;
+    line.setPointerCapture(event.pointerId);
+  });
+  line.addEventListener("pointermove", (event) => {
+    if (!line.hasPointerCapture(event.pointerId)) return;
+    const box = seam.getBoundingClientRect();
+    range.value = String(((event.clientX - box.left) / box.width) * 100);
+    place(range.valueAsNumber);
+  });
+
+  const follow = () => {
+    if (held) return;
+    const box = seam.getBoundingClientRect();
+    // 0 as the section enters from below, 1 as it leaves at the top.
+    const passed = (innerHeight - box.top) / (innerHeight + box.height);
+    if (passed < 0 || passed > 1) return;
+    range.value = String(100 - Math.min(1, Math.max(0, (passed - 0.25) / 0.5)) * 100);
+    place(range.valueAsNumber);
+  };
+  addEventListener("scroll", follow, { passive: true });
+  follow();
+</script>
+
+<style>
+  .manuscript { --margin: 150px; --gap: 36px; max-width: 1080px; margin: 0 auto; padding: 0 24px; font-family: var(--brand-font); }
+  .passage { position: relative; padding: 72px 0 0 calc(var(--margin) + var(--gap)); max-width: calc(var(--margin) + var(--gap) + 41rem); font-size: 1.2rem; line-height: 1.65; color: var(--brand-muted); }
+  h1, h2, blockquote { color: #134E45; }
+  .passage h1 { font-size: clamp(2.7rem, 6.6vw, 5rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 700; margin: 0 0 26px; text-wrap: balance; }
+  .passage h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 20px; text-wrap: balance; }
+  .passage p { margin: 0 0 20px; }
+  .opening { padding-top: 96px; max-width: calc(var(--margin) + var(--gap) + 48rem); }
+  .lead { font-size: 1.35rem; max-width: 33em; }
+
+  /* The marks in the margin. The empty text after the slash keeps them silent. */
+  [data-mark]::before, .marked li::before {
+    position: absolute; color: #C8743A; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 400; text-align: right; letter-spacing: 0;
+  }
+  [data-mark]::before { content: attr(data-mark) / ""; left: 0; width: var(--margin); }
+  .passage[data-mark]::before { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: calc(1.1 * 3.2 / 2.6); }
+  .opening[data-mark]::before { font-size: clamp(2.2rem, 5.2vw, 4rem); line-height: calc(1.04 * 5 / 4); }
+  .marked { list-style: none; margin: 0 0 20px; padding: 0; }
+  .marked li { position: relative; margin: 0 0 12px; }
+  .marked li::before { content: "-" / ""; right: calc(100% + var(--gap)); }
+  .marked.done li::before { content: "- [x]" / ""; white-space: nowrap; }
+  blockquote { position: relative; margin: 8px 0 32px; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.3; font-style: italic; }
+  blockquote[data-mark]::before { left: auto; right: calc(100% + var(--gap)); width: auto; font-style: normal; }
+  blockquote p { margin: 0; }
+
+  .get { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 34px; }
+  .rune { width: 128px; background: var(--brand-accent); -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
+
+  /* Plates: the app itself, set into the manuscript like illustrations. */
+  .plate { display: flex; align-items: flex-end; justify-content: center; gap: 36px; padding: 28px 0 40px; }
+  .window { display: block; height: auto; min-width: 0; border-radius: 1.6% / 2.6%; box-shadow: 0 0 0 1px rgb(34 33 32 / 0.12), 0 22px 60px rgb(34 33 32 / 0.18); }
+  .reading .window { width: min(820px, 76%); }
+  .reading :global(.device) { width: min(230px, 22%); flex: none; }
+  .native { gap: 24px; }
+  .native .window { width: 53%; }
+  .native :global(.device:nth-of-type(1)) { width: 26%; flex: none; }
+  .native :global(.device:nth-of-type(2)) { width: 14%; flex: none; }
+  .continued { padding-top: 12px; }
+  .beside { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 56px; align-items: start; max-width: none; }
+  .beside[data-mark]::before { top: 72px; }
+
+  /* The seam: one passage in two forms, the typeset leaf and its source. */
+  .seam { --seam: 50; --knob: 52px; --at: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--seam) / 100); position: relative; display: grid; margin: 88px 0 24px; overflow: hidden; }
+  .leaf { grid-area: 1 / 1; padding: 64px 20px 112px; container-type: inline-size; }
+  .typeset { background: #fff; font-family: var(--brand-font); }
+  .source { background: #2B2927; color: #E3E6DD; clip-path: inset(0 0 0 var(--at)); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  /* Both leaves size from the source's widest row, 40 characters, so it always fits. */
+  .column { --char: calc(min(100cqw, 720px) / 40 / 0.62); width: min(100%, 720px); margin: 0 auto; }
+  .column > * { margin: 0; display: flex; flex-direction: column; justify-content: center; }
+  .column h2, .heading { font-size: calc(var(--char) * 1.75); line-height: 1.15; height: calc(var(--char) * 4.6); }
+  .column h2 { display: block; letter-spacing: -0.02em; font-weight: 700; }
+  .heading { display: block; font-size: calc(var(--char) * 1.45); line-height: calc(1.15 * 1.75 / 1.45); }
+  .formula { height: calc(var(--char) * 4.6); font-size: calc(var(--char) * 1.45); color: #1C7A6C; }
+  .formula math { text-align: left; margin: 0; width: fit-content; }
+  .source .formula { display: block; font-size: var(--char); line-height: calc(var(--char) * 4.6); color: inherit; white-space: nowrap; }
+  .source b { color: #E08A4C; font-weight: 400; }
+  .column table { display: table; width: 100%; height: calc(var(--char) * 11); border-collapse: collapse; font-size: calc(var(--char) * 0.92); line-height: 1.2; color: var(--brand-text); }
+  .column tr { height: 20%; }
+  .column th, .column td { border: 1px solid #A9B5AD; padding: 0 0.6em; text-align: left; }
+  .rows { height: calc(var(--char) * 11); font: inherit; font-size: var(--char); line-height: calc(11em / 6); white-space: pre; }
+
+  .line { position: absolute; top: 0; bottom: 0; left: var(--at); width: 44px; translate: -50% 0; cursor: ew-resize; touch-action: pan-y; background: linear-gradient(#C8743A, #C8743A) center / 5px 100% no-repeat; }
+  .seam input { position: absolute; left: 0; right: 0; bottom: 36px; width: 100%; height: var(--knob); margin: 0; appearance: none; background: none; pointer-events: none; }
+  .seam input::-webkit-slider-thumb { appearance: none; pointer-events: auto; width: var(--knob); height: var(--knob); border-radius: 50%; border: 0; cursor: ew-resize; background: #B0602B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 28px no-repeat; }
+  .seam input::-moz-range-thumb { pointer-events: auto; width: var(--knob); height: var(--knob); border-radius: 50%; border: 0; cursor: ew-resize; background: #B0602B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 28px no-repeat; }
+  .seam input:focus-visible { outline: none; }
+  .seam input:focus-visible::-webkit-slider-thumb { outline: 3px solid #fff; box-shadow: 0 0 0 6px #134E45; }
+  .seam input:focus-visible::-moz-range-thumb { outline: 3px solid #fff; box-shadow: 0 0 0 6px #134E45; }
+
+  @media (max-width: 760px) {
+    /* The margin narrows to a gutter, and long marks move above their text. */
+    .manuscript { --margin: 26px; --gap: 12px; padding: 0 20px 0 14px; }
+    .passage { font-size: 1.1rem; padding-top: 56px; }
+    .opening { padding-top: 56px; }
+    .lead { font-size: 1.2rem; }
+    .passage[data-mark="##"]::before { font-size: 1.15rem; line-height: 2.2rem; }
+    .opening[data-mark]::before { font-size: 1.8rem; line-height: 2.8rem; }
+    .marked.done li::before { content: "✓" / ""; }
+    .rune { width: 84px; }
+    .plate { flex-wrap: wrap; gap: 24px; padding-left: 6px; }
+    .reading .window, .native .window { width: 100%; }
+    .reading :global(.device) { width: 56%; }
+    .native :global(.device:nth-of-type(1)) { width: 56%; }
+    .native :global(.device:nth-of-type(2)) { width: 30%; }
+    .beside { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .beside[data-mark]::before { top: 56px; }
+    .beside :global(.device) { width: 62%; justify-self: center; }
+    .leaf { padding-block: 56px 112px; }
+  }
+</style>

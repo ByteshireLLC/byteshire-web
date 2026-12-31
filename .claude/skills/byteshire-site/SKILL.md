@@ -26,7 +26,7 @@ The Support and What's New pages show the version from the last import, so they 
 ### Apple's Marketing Rules
 
 - The App Store badge is Apple's own artwork, unmodified, at least 40 px tall, with clear space around it.
-- The app appears in Apple's device bezels through `src/components/Device.astro`: never tilted, shadowed, reflected or covered by copy.
+- The app appears in Apple's device bezels through `src/components/Device.astro`: never tilted, shadowed, reflected or covered by copy. A Mac window is shown without one, since no MacBook frame matches its shape.
 - Captures show the app as it really runs, with fictional data and no real, copyrighted album art.
 - Every store link goes through `src/lib/appstore.ts`, so it carries its campaign token.
 

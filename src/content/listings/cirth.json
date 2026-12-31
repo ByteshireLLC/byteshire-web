@@ -1,0 +1,103 @@
+{
+  "subtitle": "Markdown for writers & coders",
+  "promotionalText": "One Markdown editor for writers and coders alike: formatted text as you write, Markup when you want the syntax. Native on iPhone, iPad and Mac, with math and diagrams.",
+  "description": [
+    {
+      "type": "p",
+      "text": "Cirth is one Markdown editor for writers and coders alike. Write in formatted text, switch to Markup when you want the syntax, and every file stays plain Markdown you own."
+    },
+    {
+      "type": "p",
+      "text": "It is a native app for iPhone, iPad and Mac, built with the system's own text engine. Ordinary .md files open and save right where they live, and a Cirth document can carry its pictures inside it, so it opens complete wherever it goes."
+    },
+    {
+      "type": "h",
+      "text": "WRITE THE WAY YOU READ"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "See formatted text as you write, not a wall of syntax",
+        "Switch to Read when you only want to read, with the keyboard out of the way",
+        "Tables lay out as grids, code sits in its own panel, and pictures size themselves to the page",
+        "A formatting bar for bold, italic, links, lists, quotes and code",
+        "Zoom the text larger or smaller, document by document"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "MORE THAN TEXT"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "LaTeX math, in a sentence or on its own lines, typeset as you read",
+        "Mermaid diagrams drawn from their source",
+        "Footnotes, task lists, frontmatter properties and GitHub-Flavored Markdown",
+        "Nested documents: one Cirth document can hold others, each a card you open",
+        "Read EPUB books, and export any document as a PDF or an EPUB"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "YOUR FILES STAY YOUR FILES"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Plain Markdown inside, no proprietary format, nothing to migrate and no account",
+        "Edit a file in another app or in a terminal and Cirth picks up the change while it is open",
+        "Your documents never pass through any server of ours",
+        "In Finder and Files, a Cirth document shows its first picture as its icon"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "FIND YOUR WAY"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Find in the document, with a match count and next and previous",
+        "An outline of the document's headings, in a sidebar, a jump bar or a popover",
+        "Fold a heading to tuck away everything beneath it",
+        "Cirth reopens each document where you stopped reading"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "BUILT FOR IPHONE, IPAD AND MAC"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Light and dark appearance, Dynamic Type and the platform's own conventions",
+        "Speaks 15 languages: English, Chinese, Dutch, Finnish, French, German, Irish, Italian, Japanese, Korean, Portuguese, Russian, Spanish, Ukrainian and Welsh"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "CIRTH UNLOCK"
+    },
+    {
+      "type": "p",
+      "text": "Cirth is free to download, and the editor is complete without paying: open, read and edit every document. A one-time purchase of Cirth Unlock adds:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "The Reading and Sepia themes",
+        "PDF and EPUB export",
+        "Read Aloud, which reads your document to you",
+        "Document summaries, made on your device by Apple Intelligence",
+        "Web articles and YouTube videos, saved as documents of your own",
+        "Your reading place synced across your devices through your own iCloud",
+        "The cirth command-line tool on the Mac"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "One purchase covers iPhone, iPad and Mac, and Family Sharing is on."
+    }
+  ]
+}

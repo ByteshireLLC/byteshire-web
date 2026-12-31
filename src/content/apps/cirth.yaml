@@ -1,3 +1,23 @@
 name: Cirth
-status: prerelease
+status: live
 platforms: [iPhone, iPad, Mac]
+summary: One Markdown editor for writers and coders alike. Write in formatted text, switch to Markup when you want the syntax, and keep every file as plain Markdown you own. For iPhone, iPad and Mac.
+landingPage: true
+appStore:
+  id: "6788578299"
+  providerToken: "128711249"
+# Verdigris on marketing paper, with copper as the second color, from CirthApp's
+# SPEC › Brand. Headlines are New York, as in Cirth's App Store slides. The paper
+# stays light enough that a verdigris link reads at 4.5:1 all the way down.
+brand:
+  scheme: light
+  backgroundTop: "#F7F8F4"
+  backgroundBottom: "#F1F3EE"
+  accent: "#1C7A6C"
+  button: "#1C7A6C"
+  highlight: "#A85A28"
+  text: "#2B2927"
+  mutedText: "#4F4C47"
+  font:
+    family: New York
+    fallback: ui-serif, Georgia, serif

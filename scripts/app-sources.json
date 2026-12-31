@@ -1,5 +1,5 @@
 {
-  "_comment": "Where scripts/import-app.py finds each app's copy and art. Paths are relative to the app's -assets worktree, beside this repo, unless noted. captures: raw app screenshots (no Koubou framing), named for the page that uses them. props: art a landing page plays with, as glob patterns, numbered in order. frames: Apple device bezels from Koubou's frame cache, shared by every app.",
+  "_comment": "Where scripts/import-app.py finds each app's copy and art. Paths are relative to the app's -assets worktree, beside this repo, unless noted. captures: raw app screenshots (no Koubou framing), named for the page that uses them. large: captures and renders shown at or near full width, kept at up to 2400 pixels. props: art a landing page plays with, as glob patterns, numbered in order. frames: Apple device bezels from Koubou's frame cache, shared by every app.",
   "discboard": {
     "repo": "Discboard",
     "assets": "Discboard-assets",
@@ -60,6 +60,59 @@
       "iPhone 17 Pro - Silver - Portrait",
       "iPad Pro 13 - M4 - Silver - Portrait",
       "Apple Watch S11 - 46mm - Aluminum Silver + Sport Band Purple Fog"
+    ]
+  },
+  "cirth": {
+    "_comment": "Mac windows, shown without a frame as on the App Store: no MacBook frame is 16:10.",
+    "repo": "CirthApp",
+    "assets": "CirthApp-assets",
+    "appStoreId": "6788578299",
+    "ogImage": "AppStore/output/Mac/en/iPhone_17_Pro_-_Deep_Blue_-_Portrait/01_reading.png",
+    "captures": {
+      "iphone-reading": "Screenshots/iPhone_01_Reading_Light.png",
+      "iphone-editing": "Screenshots/iPhone_04_Editing_Light.png",
+      "iphone-find": "Screenshots/iPhone_03_Find_Light.png",
+      "iphone-read-aloud": "Screenshots/iPhone_08_ReadAloud_Light.png",
+      "ipad-formatting": "Screenshots/iPad_05_Formatting_Light.png"
+    },
+    "large": {
+      "mac-reading": "Screenshots/macOS_01_Reading_Light.png",
+      "mac-outline": "Screenshots/macOS_02_Outline_Light.png"
+    },
+    "props": {
+      "_comment": "The icon's rune mark, from the app's Icon Composer document.",
+      "brand": [
+        "../CirthApp/CirthApp/AppIcon.icon/Assets/md.svg"
+      ]
+    },
+    "frames": [
+      "iPhone 17 Pro - Silver - Portrait",
+      "iPad Pro 13 - M4 - Silver - Portrait"
+    ]
+  },
+  "gravitas": {
+    "_comment": "The app's own renders, cropped clear of its controls, and one Mac window, shown without a frame as on the App Store.",
+    "repo": "Gravitas",
+    "assets": "Gravitas-assets",
+    "appStoreId": "6837781857",
+    "ogImage": "AppStore/output/MacBook_Air_13_-_4th_Gen_-_Midnight/01_build.png",
+    "captures": {
+      "iphone-gargantua": "Screenshots/iPhone_01_Gargantua_Dark.png",
+      "iphone-m87": "Screenshots/iPhone_03_M87_Dark.png",
+      "iphone-science": "Screenshots/iPhone_08_Science_Dark.png",
+      "ipad-cygnus-x1": "Screenshots/iPad_06_CygnusX1_Dark.png"
+    },
+    "large": {
+      "smallest-stellar": "AppStore/templates/bg/07_SmallestStellar.jpg",
+      "cygnus-x1": "AppStore/templates/bg/06_CygnusX1.jpg",
+      "sagittarius-a": "AppStore/templates/bg/05_SagittariusA.jpg",
+      "m87": "AppStore/templates/bg/03_M87.jpg",
+      "ton-618": "AppStore/templates/bg/04_TON618.jpg",
+      "mac-gargantua": "Screenshots/macOS_01_Gargantua_Dark.png"
+    },
+    "frames": [
+      "iPhone 17 Pro - Silver - Portrait",
+      "iPad Pro 13 - M4 - Silver - Portrait"
     ]
   }
 }

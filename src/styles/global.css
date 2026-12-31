@@ -47,7 +47,8 @@ a { color: var(--color-accent); }
   color: var(--color-muted);
   font-size: 0.92rem;
 }
-.footer-links a { margin-right: 16px; text-decoration: none; }
+/* Tall enough to tap when the links wrap onto a second line. */
+.footer-links a { display: inline-block; padding-block: 4px; margin-right: 16px; text-decoration: none; }
 .copyright { margin: 12px 0 0; }
 
 /* Hero */

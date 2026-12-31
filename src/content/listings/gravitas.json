@@ -1,0 +1,95 @@
+{
+  "subtitle": "See how gravity bends light",
+  "promotionalText": "Build your own black hole and watch it bend the stars behind it. Fun to explore at any age, built on real physics, and free with no ads or purchases.",
+  "description": [
+    {
+      "type": "p",
+      "text": "Build your own black hole and see it."
+    },
+    {
+      "type": "p",
+      "text": "Gravitas is for curious minds of every age, young and old. Drag a slider to set your black hole's size, its spin and how much gas is falling in, and watch the stars behind it bend. There's nothing to read first and nothing to get wrong: just play, and learn something true about black holes along the way."
+    },
+    {
+      "type": "p",
+      "text": "What you see is real physics. Gravitas computes how light travels around your black hole, on your device, in real time. Every pixel is a ray of light traced backwards through curved space, so the picture changes the way nature would."
+    },
+    {
+      "type": "p",
+      "text": "A small, quiet black hole shows itself only by warping the stars behind it. A supermassive one wears a glowing disk that arches over its own shadow, with a thin bright ring of light that has circled the hole before reaching you."
+    },
+    {
+      "type": "h",
+      "text": "BUILD ONE"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Mass, from a 3-sun stellar black hole to 66 billion suns.",
+        "Spin, up to the fastest a real black hole is thought to reach. Watch the shadow flatten and one side of the disk grow brighter.",
+        "Accretion, from none at all to the brightest a disk can shine.",
+        "Distance, tilt and zoom, with a drag and a pinch."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "SEE HOW BIG IT REALLY IS"
+    },
+    {
+      "type": "p",
+      "text": "The scale is always on screen: a ruler with a city, the Earth, the Sun or a planet's orbit beside it, so you can feel the range from a black hole the size of a city to one wider than the solar system."
+    },
+    {
+      "type": "h",
+      "text": "REAL BLACK HOLES"
+    },
+    {
+      "type": "p",
+      "text": "Presets jump to six real and famous black holes, including Cygnus X-1, Sagittarius A* at the center of our galaxy, M87*, the first black hole ever imaged, and TON 618, among the heaviest known."
+    },
+    {
+      "type": "h",
+      "text": "PHYSICAL OR CINEMATIC"
+    },
+    {
+      "type": "p",
+      "text": "Physical shows the disk as physics predicts: blue-white, reddened by gravity, and far brighter on the side spinning toward you. Cinematic trades that for the warm, even, glowing ring of the movies. Neither pretends to be the other."
+    },
+    {
+      "type": "h",
+      "text": "BEHIND THE BLACK HOLE"
+    },
+    {
+      "type": "p",
+      "text": "Choose what the black hole bends: a procedural starfield, a glowing galactic core, a nebula, our own Milky Way from NASA's star maps with 40,000 real stars in their true places, or a photo of your own, hung far behind the hole like a distant galaxy."
+    },
+    {
+      "type": "h",
+      "text": "TAKE THE TOUR"
+    },
+    {
+      "type": "p",
+      "text": "Turn on Orbit and the camera circles the black hole on its own, showing it from every side."
+    },
+    {
+      "type": "h",
+      "text": "SHARE IT"
+    },
+    {
+      "type": "p",
+      "text": "Export what you built as an image up to 8K, depending on your device, or as a video, rendered at full quality."
+    },
+    {
+      "type": "h",
+      "text": "THE SCIENCE"
+    },
+    {
+      "type": "p",
+      "text": "Gravitas explains exactly how every part of the picture is computed, what it approximates, and the papers it rests on, with the equations typeset as in a paper. If you study black holes, you can judge it for yourself."
+    },
+    {
+      "type": "p",
+      "text": "Gravitas works on iPhone, iPad and Mac. It collects no data, has no ads, has no purchases and asks for no account."
+    }
+  ]
+}

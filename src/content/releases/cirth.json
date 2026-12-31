@@ -1,0 +1,37 @@
+{
+  "liveVersion": "1.0.2",
+  "versions": [
+    {
+      "version": "1.0.2",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "A PDF opened full screen can turn its pages one at a time, like a book.",
+            "Bug fixes."
+          ]
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "version": "1.0.1",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Highlights show inside tables and in a document's properties, and the Markup highlighter works inside a table cell and across several paragraphs",
+            "Support for Obsidian-style image embeds.",
+            "More reliable, on-demand Save.",
+            "Bug fixes."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0",
+      "blocks": [],
+      "date": "2026-12-01"
+    }
+  ]
+}

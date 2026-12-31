@@ -19,6 +19,14 @@
 /luxfidelium/support/ page
 /luxfidelium/whats-new/ page
 /luxfidelium/whats-new/rss.xml file
+/cirth/ page
+/cirth/support/ page
+/cirth/whats-new/ page
+/cirth/whats-new/rss.xml file
+/gravitas/ page
+/gravitas/support/ page
+/gravitas/whats-new/ page
+/gravitas/whats-new/rss.xml file
 /discboard-privacy/ page
 /discboard-terms/ page
 /cirth-privacy/ page

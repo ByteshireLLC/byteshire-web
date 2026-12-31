@@ -10,7 +10,7 @@ import { launch } from "chrome-launcher";
 import lighthouse from "lighthouse";
 
 const PORT = 4398;
-const PAGES = ["/", "/discboard/", "/luxfidelium/"];
+const PAGES = ["/", "/discboard/", "/luxfidelium/", "/cirth/", "/gravitas/"];
 const LIMITS = {
   "performance score": { read: (r) => r.categories.performance.score * 100, min: 90 },
   "accessibility score": { read: (r) => r.categories.accessibility.score * 100, min: 100 },

@@ -1,0 +1,222 @@
+---
+// Gravitas's landing page (SPEC › Principles › "Every landing page is its own
+// design"). Scrolling climbs the app's scale: from a black hole the size of a city
+// to one 40 times as wide as Neptune's orbit, each falling away as the next, bigger
+// one arrives, with a ruler alongside. Size is what the app teaches, so a visitor
+// learns it by scrolling.
+//
+// Every picture is the app's own render, and every width is the one the app's scale
+// shows for that preset. With reduced motion, or no JavaScript, the climb is a plain
+// series of full-screen pictures. Listing copy comes from Gravitas's MARKETING.md, by
+// section heading, so a renamed section fails the build.
+import { getEntry } from "astro:content";
+import { getImage, Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Device from "../../components/Device.astro";
+import { appStoreURL } from "../../lib/appstore";
+import { listingSections, firstParagraph, firstList } from "../../lib/listing";
+import badge from "../../assets/badges/app-store-black-en-us.svg";
+import ogImage from "../../assets/apps/gravitas/og.jpg";
+import smallestStellar from "../../assets/apps/gravitas/large/smallest-stellar.jpg";
+import cygnusX1 from "../../assets/apps/gravitas/large/cygnus-x1.jpg";
+import sagittariusA from "../../assets/apps/gravitas/large/sagittarius-a.jpg";
+import m87 from "../../assets/apps/gravitas/large/m87.jpg";
+import ton618 from "../../assets/apps/gravitas/large/ton-618.jpg";
+import macGargantua from "../../assets/apps/gravitas/large/mac-gargantua.jpg";
+import phoneGargantua from "../../assets/apps/gravitas/captures/iphone-gargantua.jpg";
+import phoneM87 from "../../assets/apps/gravitas/captures/iphone-m87.jpg";
+import phoneScience from "../../assets/apps/gravitas/captures/iphone-science.jpg";
+import padCygnus from "../../assets/apps/gravitas/captures/ipad-cygnus-x1.jpg";
+
+const app = (await getEntry("apps", "gravitas"))!;
+const listing = (await getEntry("listings", "gravitas"))!.data;
+const { intro, section } = listingSections(listing.description);
+const storeURL = appStoreURL(app, "byteshire-web");
+const og = await getImage({ src: ogImage, width: 1200, format: "jpg" });
+
+const physics = intro.find((block) => block.type === "p" && block.text.startsWith("What you see is real physics"));
+if (physics?.type !== "p") throw new Error("Gravitas's listing no longer has its real-physics paragraph");
+
+// `at` is where the hole sits in its picture, in percent, so it stays in view at any shape of screen.
+// `lift` moves the picture up on a tall, narrow screen, clear of the caption.
+const climb = [
+  { suns: 3, image: smallestStellar, at: [50, 78], lift: 16, title: "Build your own black hole.", mass: "3 suns", text: "Start with a small one: three suns’ worth of matter, 17 kilometers across. That’s about the size of a city." },
+  { suns: 21, image: cygnusX1, at: [51, 72], lift: 10, title: "Cygnus X-1", mass: "21 suns", text: "Now a real one, in our own galaxy. It’s 81 kilometers across." },
+  { suns: 4.3e6, image: sagittariusA, at: [32, 56], lift: 6, title: "Sagittarius A*", mass: "4.3 million suns", text: "The one at the center of the Milky Way. Our Sun would fit across it 13 times." },
+  { suns: 6.5e9, image: m87, at: [32, 56], lift: 6, title: "M87*", mass: "6.5 billion suns", text: "The first black hole ever imaged. It has the same shape as the last one at 1,500 times the width, three times as wide as Neptune’s orbit." },
+  { suns: 66e9, image: ton618, at: [50, 38], lift: 0, title: "TON 618", mass: "66 billion suns", text: "Among the heaviest known. It’s 14 light‑days across, about 40 times as wide as Neptune’s orbit." },
+];
+---
+<Base title="Gravitas" description={app.data.summary} app={app} ogImage={new URL(og.src, Astro.site).toString()}>
+  <section class="climb" data-climb aria-label="Black holes from the smallest to the largest" style={`--steps: ${climb.length}`}>
+    <div class="stage">
+      {climb.map((step, index) => {
+        const Title = index === 0 ? "h1" : "h2";
+        return (
+          <div class="step" data-step={step.suns} style={`--x: ${step.at[0]}%; --y: ${step.at[1]}%; --lift: ${step.lift}%`}>
+            <Image class="sky" src={step.image} widths={[640, 960, 1440, 2064]} sizes="max(100vw, 89svh)" quality={index === 0 ? 70 : 60} alt="" loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} />
+            <div class="caption">
+              <p class="mass">{step.mass}</p>
+              <Title>{step.title}</Title>
+              <p>{step.text}</p>
+              {index === 0 && <a class="store-badge" href={storeURL}><img src={badge.src} width={badge.width} height={badge.height} alt="Download on the App Store"></a>}
+            </div>
+          </div>
+        );
+      })}
+      <div class="ruler" aria-hidden="true"><div class="tick" data-tick><span data-mass>3 suns</span></div></div>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="copy">
+      <h2>Now build one.</h2>
+      <p>{physics.text}</p>
+      <ul>{firstList(section("BUILD ONE")).map((item) => <li>{item}</li>)}</ul>
+    </div>
+    <Device frame="iphone-17-pro-silver-portrait" screens={[phoneGargantua]} sizes="(max-width: 760px) 66vw, 310px" alt="Gravitas on iPhone: a glowing black hole above sliders for mass, spin, accretion and distance" />
+  </section>
+
+  <section class="part looks">
+    <div class="copy wide">
+      <h2>Physical or cinematic.</h2>
+      <p>{firstParagraph(section("PHYSICAL OR CINEMATIC"))}</p>
+    </div>
+    <div class="pair">
+      <figure><Device frame="iphone-17-pro-silver-portrait" screens={[phoneM87]} sizes="(max-width: 760px) 42vw, 270px" alt="A black hole in the Physical look: blue-white light, far brighter on one side" /><figcaption>Physical</figcaption></figure>
+      <figure><Device frame="iphone-17-pro-silver-portrait" screens={[phoneGargantua]} sizes="(max-width: 760px) 42vw, 270px" alt="A black hole in the Cinematic look: an even, golden ring" /><figcaption>Cinematic</figcaption></figure>
+    </div>
+    <p class="note">Every black hole on this page was rendered by Gravitas. Cygnus X-1 and TON 618 are shown in the Cinematic look, and the nebula behind Cygnus X-1 is imagined.</p>
+  </section>
+
+  <section class="part flip">
+    <Device frame="ipad-pro-13-m4-silver-portrait" screens={[padCygnus]} sizes="(max-width: 760px) 80vw, 440px" alt="Gravitas on iPad, with a black hole bending the nebula behind it into rings" />
+    <div class="copy">
+      <h2>Choose what it bends.</h2>
+      <p>{firstParagraph(section("BEHIND THE BLACK HOLE"))}</p>
+      <h3>Take the tour</h3>
+      <p>{firstParagraph(section("TAKE THE TOUR"))}</p>
+      <h3>Share it</h3>
+      <p>{firstParagraph(section("SHARE IT"))}</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="copy">
+      <h2>Judge the science yourself.</h2>
+      <p>{firstParagraph(section("THE SCIENCE"))}</p>
+    </div>
+    <Device frame="iphone-17-pro-silver-portrait" screens={[phoneScience]} sizes="(max-width: 760px) 66vw, 310px" alt="The Science, a screen in Gravitas that explains the equations behind the picture" />
+  </section>
+
+  <section class="part close">
+    <Image class="window" src={macGargantua} widths={[640, 1200, 1800, 2400]} sizes="(max-width: 1000px) 92vw, 940px" alt="Gravitas on the Mac, with a black hole filling the window and its controls beside it" />
+    <div class="copy wide">
+      <h2>Free, and that’s all.</h2>
+      <p>No ads, no purchases, no account, and no data collected. Gravitas is for curious minds young and old, on iPhone, iPad and Mac.</p>
+      <a class="store-badge" href={storeURL}><img src={badge.src} width={badge.width} height={badge.height} alt="Download on the App Store"></a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // The climb: the stage stays put while the scroll moves through the black holes.
+  // Each shrinks away as the next arrives, as if the visitor were backing off to fit it.
+  const climb = document.querySelector<HTMLElement>("[data-climb]")!;
+  const steps = [...climb.querySelectorAll<HTMLElement>("[data-step]")];
+  const tick = climb.querySelector<HTMLElement>("[data-tick]")!;
+  const mass = climb.querySelector<HTMLElement>("[data-mass]")!;
+  const suns = steps.map((step) => Number(step.dataset.step));
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const twoFigures = (n: number) => String(Number(n.toPrecision(2)));
+  const inWords = (n: number) =>
+    n >= 1e9 ? `${twoFigures(n / 1e9)} billion suns` : n >= 1e6 ? `${twoFigures(n / 1e6)} million suns` : `${Number(n.toPrecision(2)).toLocaleString("en-US")} suns`;
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+  const draw = () => {
+    if (still.matches) return;
+    const passed = clamp(-climb.getBoundingClientRect().top / (climb.offsetHeight - innerHeight)) * (steps.length - 1);
+    // Rest on each hole for the middle of its stretch, and move between them.
+    const from = Math.min(Math.floor(passed), steps.length - 2);
+    const move = clamp((passed - from - 0.25) / 0.5);
+    const position = from + move * move * (3 - 2 * move);
+    steps.forEach((step, index) => {
+      const away = position - index;
+      step.style.setProperty("--shown", String(clamp(1 - Math.abs(away))));
+      step.style.setProperty("--told", String(clamp(1 - Math.abs(away) * 2.5)));
+      step.style.setProperty("--scale", String(away > 0 ? 1 - 0.6 * clamp(away) : 1 + 0.9 * clamp(-away)));
+      step.classList.toggle("off", Math.abs(away) >= 1);
+    });
+    const log = Math.log(suns[from]) + (Math.log(suns[from + 1]) - Math.log(suns[from])) * (position - from);
+    const low = Math.log(suns[0]), high = Math.log(suns[suns.length - 1]);
+    tick.style.setProperty("--height", String((log - low) / (high - low)));
+    mass.textContent = inWords(Math.exp(log));
+  };
+  const start = () => {
+    climb.classList.toggle("moving", !still.matches);
+    draw();
+  };
+  still.addEventListener("change", start);
+  addEventListener("scroll", draw, { passive: true });
+  addEventListener("resize", draw);
+  start();
+</script>
+
+<style>
+  h1, h2, h3 { font-family: var(--brand-font); }
+
+  /* At rest, each black hole fills a screen of its own. */
+  .step { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--brand-bg-bottom); }
+  .sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--x) var(--y); }
+  .step::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(5 4 10 / 0.92) 0, rgb(5 4 10 / 0.72) 26%, transparent 62%); }
+  .caption { position: absolute; z-index: 1; left: max(24px, calc(50% - 560px)); right: 24px; bottom: clamp(36px, 8svh, 84px); max-width: 34rem; }
+  .caption :is(h1, h2) { font-size: clamp(2.6rem, 6.4vw, 4.9rem); line-height: 1; letter-spacing: -0.025em; font-weight: 600; margin: 0 0 16px; }
+  .caption p { font-size: 1.2rem; line-height: 1.5; margin: 0 0 22px; color: var(--brand-text); }
+  .caption .mass { color: var(--brand-highlight); font-weight: 600; font-size: 1.15rem; margin: 0 0 8px; }
+  .ruler { display: none; }
+
+  .moving { height: calc(var(--steps) * 130svh); }
+  .moving .stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; background: var(--brand-bg-bottom); }
+  .moving .step { position: absolute; inset: 0; height: auto; background: none; opacity: var(--shown, 0); }
+  .moving .step.off { pointer-events: none; }
+  .moving .step:first-child { opacity: var(--shown, 1); }
+  .moving .sky { scale: var(--scale, 1); transform-origin: var(--x) var(--y); will-change: scale; }
+  .moving .caption { opacity: var(--told, 1); }
+  /* The ruler shows the mass here, so the caption's copy is only for screen readers. */
+  .moving .caption .mass { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .moving .ruler { display: block; position: absolute; z-index: 2; right: max(28px, calc(50% - 560px)); top: 16svh; bottom: 16svh; width: 2px; background: rgb(246 241 231 / 0.35); }
+  .tick { position: absolute; right: -9px; bottom: calc(var(--height, 0) * 100%); width: 20px; height: 3px; background: var(--brand-highlight); }
+  .tick span { position: absolute; right: 28px; top: 50%; translate: 0 -50%; white-space: nowrap; color: var(--brand-highlight); font: 600 1.25rem var(--brand-font); font-variant-numeric: tabular-nums; padding: 3px 12px; border-radius: 999px; background: rgb(5 4 10 / 0.72); }
+
+  .part { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 64px; align-items: center; padding: 110px max(24px, calc(50% - 520px)) 0; }
+  .part > :global(.device) { width: min(310px, 100%); justify-self: center; }
+  .part.flip { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+  .part.flip > :global(.device) { width: min(440px, 100%); }
+  .copy h2 { font-size: clamp(2.2rem, 4.8vw, 3.6rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 18px; }
+  .copy h3 { font-size: 1.35rem; margin: 28px 0 6px; color: var(--brand-highlight); }
+  .copy p, .copy li { font-size: 1.12rem; line-height: 1.62; color: var(--brand-muted); }
+  .copy p { margin: 0 0 18px; }
+  .copy ul { padding-left: 1.2em; margin: 0; }
+  .copy li { margin: 8px 0; }
+  .copy li::marker { color: var(--brand-highlight); }
+  .copy.wide { grid-column: 1 / -1; justify-self: center; max-width: 42rem; text-align: center; }
+  .pair { grid-column: 1 / -1; display: flex; justify-content: center; gap: 56px; }
+  .pair figure:not(:global(.device)) { margin: 0; width: min(270px, 42vw); text-align: center; }
+  figcaption { margin-top: 16px; font: 600 1.15rem var(--brand-font); }
+  .note { grid-column: 1 / -1; justify-self: center; max-width: 40rem; margin: 0; text-align: center; font-size: 0.95rem; color: var(--brand-muted); }
+  .close { padding-bottom: 40px; }
+  .window { grid-column: 1 / -1; justify-self: center; display: block; width: min(940px, 100%); height: auto; border-radius: 1.6% / 2.6%; }
+  .close .store-badge { margin-top: 8px; }
+
+  @media (max-width: 760px) {
+    .part, .part.flip { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 84px; }
+    .part > :global(.device) { width: 66vw; }
+    .part.flip > :global(.device) { width: 80vw; order: 2; }
+    .pair { gap: 18px; }
+    .sky { translate: 0 calc(-1 * var(--lift)); }
+    .step::after { background: linear-gradient(0deg, rgb(5 4 10) 0, rgb(5 4 10) 16%, rgb(5 4 10 / 0.8) 34%, transparent 62%); }
+    .moving .ruler { top: 9svh; bottom: 58svh; }
+    .tick span { font-size: 1.05rem; }
+  }
+</style>

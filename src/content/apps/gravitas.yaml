@@ -1,4 +1,22 @@
 name: Gravitas
 fullName: "Gravitas: Build a Black Hole"
-status: prerelease
+status: live
 platforms: [iPhone, iPad, Mac]
+summary: Build your own black hole and watch it bend the stars behind it. Fun to explore at any age, built on real physics, and free with no ads or purchases. For iPhone, iPad and Mac.
+landingPage: true
+appStore:
+  id: "6837781857"
+  providerToken: "128711249"
+# Space black, indigo haze and the disk's gold, from Gravitas's App Store campaign
+# (Gravitas-assets › AppStore/templates/gravitas.css).
+brand:
+  backgroundTop: "#1B1640"
+  backgroundBottom: "#05040A"
+  accent: "#E9C98D"
+  button: "#4A3FA8"
+  highlight: "#E9C98D"
+  text: "#F6F1E7"
+  mutedText: "#C5C0BB"
+  font:
+    family: Avenir Next
+    fallback: Avenir, var(--font-sans)

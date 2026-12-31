@@ -92,3 +92,52 @@ test("Discboard's jewel case turns around when tapped", async ({ page }, info) =
   expect.soft(cutOff, "pixels of the track list cut off").toBe(0);
   await page.locator(".jewel").screenshot({ path: `look/discboard-jewel.${info.project.name}.png` });
 });
+
+test("Cirth's seam follows the scroll until it is taken hold of", async ({ page }, info) => {
+  await page.goto("/cirth/");
+  const seam = page.locator("[data-seam]");
+  const range = page.getByRole("slider");
+  const scrollTo = (part: number) =>
+    seam.evaluate((element, p) => {
+      const top = element.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top - window.innerHeight + (window.innerHeight + element.clientHeight) * p);
+    }, part);
+  const value = async () => Number(await range.inputValue());
+  await scrollTo(0.3);
+  await expect.poll(value).toBeGreaterThan(80);
+  await scrollTo(0.7);
+  await expect.poll(value).toBeLessThan(20);
+
+  await scrollTo(0.5);
+  await expect.poll(value).toBeGreaterThan(40);
+  await seam.screenshot({ path: `look/cirth-seam.${info.project.name}.png` });
+  const line = (await page.locator("[data-line]").boundingBox())!;
+  const box = (await seam.boundingBox())!;
+  // The section can be taller than the screen, so take hold of the part in view.
+  const y = page.viewportSize()!.height / 2;
+  await page.mouse.move(line.x + line.width / 2, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.8, y, { steps: 4 });
+  await page.mouse.up();
+  expect(await value()).toBeCloseTo(80, -1);
+  await scrollTo(0.7);
+  await page.waitForTimeout(200);
+  expect(await value(), "scrolling leaves a held seam alone").toBeCloseTo(80, -1);
+});
+
+test("Gravitas climbs from 3 suns to 66 billion", async ({ page }, info) => {
+  await page.goto("/gravitas/");
+  const mass = page.locator("[data-mass]");
+  const stops = ["3 suns", "21 suns", "4.3 million suns", "6.5 billion suns", "66 billion suns"];
+  for (const [index, text] of stops.entries()) {
+    await page.evaluate((p) => {
+      const climb = document.querySelector<HTMLElement>("[data-climb]")!;
+      window.scrollTo(0, climb.offsetTop + (climb.offsetHeight - window.innerHeight) * p);
+    }, index / (stops.length - 1));
+    await expect(mass).toHaveText(text);
+    const step = page.locator("[data-step]").nth(index);
+    await expect(step).toHaveCSS("opacity", "1");
+    await step.locator(".sky").evaluate((image: HTMLImageElement) => image.decode());
+    await page.screenshot({ path: `look/gravitas-climb-${index + 1}.${info.project.name}.png` });
+  }
+});
