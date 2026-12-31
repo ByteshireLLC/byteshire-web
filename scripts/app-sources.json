@@ -1,5 +1,5 @@
 {
-  "_comment": "Where scripts/import-app.py finds each app's copy and art. Paths are relative to the app's -assets worktree under ~/Source unless noted. captures: raw app screenshots (no Koubou framing), named for the page that uses them. props: art a landing page plays with, as glob patterns, numbered in order. frames: Apple device bezels from Koubou's frame cache, shared by every app.",
+  "_comment": "Where scripts/import-app.py finds each app's copy and art. Paths are relative to the app's -assets worktree, beside this repo, unless noted. captures: raw app screenshots (no Koubou framing), named for the page that uses them. props: art a landing page plays with, as glob patterns, numbered in order. frames: Apple device bezels from Koubou's frame cache, shared by every app.",
   "discboard": {
     "repo": "Discboard",
     "assets": "Discboard-assets",

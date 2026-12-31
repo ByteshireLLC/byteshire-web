@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Import one app's listing copy, What's New history and art into this repo.
 
-Usage: scripts/import-app.py <slug> [--source-root ~/Source]
+Usage: scripts/import-app.py <slug> [--source-root <folder>]
+
+The app repos are looked for beside this one, or in the folder given.
 
 Reads the app's MARKETING.md, its raw app captures and art (locations in
 scripts/app-sources.json) and writes:
@@ -162,7 +164,7 @@ def resize(source, target, longest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("slug")
-    parser.add_argument("--source-root", default=str(Path.home() / "Source"))
+    parser.add_argument("--source-root", default=str(SITE.parent))
     args = parser.parse_args()
 
     sources = json.loads((SITE / "scripts/app-sources.json").read_text())
