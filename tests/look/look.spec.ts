@@ -66,6 +66,37 @@ for (const path of pages) {
   });
 }
 
+test("the home page's tree grows down to its roots", async ({ page }, info) => {
+  await page.goto("/");
+  const limbs = page.locator("[data-limb]");
+  await expect(page.locator(".grown")).toHaveCount(0);
+  for (const [index, name] of ["Discboard", "Cirth", "Gravitas", "Lux Fidelium"].entries()) {
+    const limb = limbs.nth(index);
+    await expect(limb.getByRole("heading")).toHaveText(name);
+    await limb.evaluate((element) => element.scrollIntoView({ block: "center" }));
+    await expect(limb).toHaveClass(/grown/);
+    await expect(limb.locator(".icon")).toHaveCSS("scale", "1");
+  }
+  await page.screenshot({ path: `look/home-tree.${info.project.name}.png` });
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator("[data-grown]")).toHaveCSS("scale", "1");
+});
+
+test("Four worlds opens each app in turn", async ({ page }) => {
+  await page.goto("/concepts/home/worlds/");
+  const phones = page.locator("[data-pane] .phone");
+  await expect(phones.first()).toHaveCSS("opacity", "0");
+  const count = await phones.count();
+  for (let index = 0; index < count; index++) {
+    await page.evaluate((p) => {
+      const worlds = document.querySelector<HTMLElement>("[data-worlds]")!;
+      const room = worlds.offsetHeight - worlds.querySelector<HTMLElement>(".stage")!.offsetHeight;
+      window.scrollTo(0, room * p);
+    }, (index + 0.9) / count);
+    await expect(phones.nth(index)).toHaveCSS("opacity", "1");
+  }
+});
+
 // What most visitors see: the jewel cases spreading out as the page scrolls.
 test("Discboard's spread in motion", async ({ page }, info) => {
   await page.goto("/discboard/");

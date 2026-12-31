@@ -5,6 +5,8 @@ export const landingPages = ["/discboard/", "/luxfidelium/", "/cirth/", "/gravit
 
 export const pages = [
   "/",
+  "/concepts/home/tree/",
+  "/concepts/home/worlds/",
   ...landingPages,
   "/discboard/whats-new/",
   "/discboard/support/",

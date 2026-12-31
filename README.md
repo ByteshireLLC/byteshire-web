@@ -8,7 +8,8 @@ Each app is described once, in `src/content/apps/<slug>.yaml`, and every page ab
 
 | URL | Source |
 | --- | --- |
-| `/` | `src/pages/index.astro` — Byteshire home, one card per app with `summary` and `landingPage: true` |
+| `/` | `src/pages/index.astro` — Byteshire home, the tree in `src/components/HomeTree.astro`, one branch per app in `src/lib/homeapps.ts` |
+| `/concepts/home/<name>/` | The two home page concepts, kept out of search and the sitemap |
 | `/<app>/` | `src/pages/<app>/index.astro` — the app's landing page, such as `/discboard/` and `/cirth/`. Each is its own design; see `SPEC.md` |
 | `/<app>-privacy/`, `/<app>-terms/` | `src/content/legal/<app>-<kind>.md`, rendered by `src/pages/[page].astro` |
 | `/<app>/<channel>/` | the app's `shortLinks`, rendered by `src/pages/[app]/[channel].astro` — campaign short links (see below) |

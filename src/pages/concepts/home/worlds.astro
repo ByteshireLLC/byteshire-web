@@ -1,12 +1,13 @@
 ---
 // Home page concept C, "Four worlds". The screen is divided among the apps, each a
 // window into its own world in its own colors. Scrolling opens them wide, one after
-// another. With reduced motion, or no JavaScript, each world is a screen of its own.
+// another. The tree was picked for the home page; this one is kept at this address.
+// With reduced motion, or no JavaScript, each world is a screen of its own.
 import { Image } from "astro:assets";
 import Base from "../../../layouts/Base.astro";
 import Device from "../../../components/Device.astro";
 import ConceptSwitch from "../../../components/ConceptSwitch.astro";
-import { homeApps } from "../../../lib/homeconcepts";
+import { homeApps } from "../../../lib/homeapps";
 import Tree from "../../../assets/studio/tree.svg";
 import Wordmark from "../../../assets/studio/wordmark.svg";
 import glass from "../../../assets/apps/luxfidelium/props/brand/glass.svg";
@@ -111,7 +112,7 @@ const font = (app: (typeof homeApps)[number]) => {
   @font-face { font-family: Fredoka; src: url("/fonts/discboard/Fredoka-Variable.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
   html:root { --color-accent: #006736; --bar: 68px; }
   @media (prefers-color-scheme: dark) { html:root { color-scheme: dark; --color-accent: #7cc795; } }
-  .site-footer { margin-top: 0; padding-bottom: 88px; }
+  .site-footer { margin-top: 0; }
 </style>
 <style>
   .bar { position: sticky; z-index: 5; top: 0; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(16px, 3vw, 40px); background: var(--color-bg); }

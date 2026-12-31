@@ -19,7 +19,7 @@ The Support and What's New pages show the version from the last import, so they 
 ## Changing or Adding a Page
 
 - **A landing page is its own design.** Never start from another app's page. The SPEC's principles decide what it may do: no imitation of the app's interface, sacred things never used as decoration, and the app shown only in real captures.
-- **To add an app's landing page:** give `src/content/apps/<slug>.yaml` its `brand`, `summary` and `appStore`; add the app to `scripts/app-sources.json` and import it; build `src/pages/<slug>/index.astro`; then set `landingPage: true`, which adds the home page card, the header and footer links, Support and What's New.
+- **To add an app's landing page:** give `src/content/apps/<slug>.yaml` its `brand`, `summary` and `appStore`; add the app to `scripts/app-sources.json` and import it; build `src/pages/<slug>/index.astro`; give it a line and a capture in `src/lib/homeapps.ts` and a branch in `src/components/HomeTree.astro`; then set `landingPage: true`, which adds the header and footer links, Support and What's New. The build fails while the home page lacks an app that has a landing page.
 - **Then list its new paths** in `tests/url-contract.txt`, and its pages in `tests/look/pages.ts` and `tests/look/lighthouse.mjs`.
 - **A design choice is the user's.** Show rendered options and ask, per the cosmetic-options rule.
 

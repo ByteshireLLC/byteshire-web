@@ -55,3 +55,5 @@
 /discboards/american-classical/wallpaper.jpg file
 /.well-known/apple-app-site-association file
 /CNAME file
+/concepts/home/tree/ page
+/concepts/home/worlds/ page

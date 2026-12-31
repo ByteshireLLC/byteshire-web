@@ -20,7 +20,7 @@ const apps = defineCollection({
     // live: on the App Store. prerelease: not on the App Store yet.
     status: z.enum(["live", "prerelease"]),
     platforms: z.array(platform).min(1),
-    // Home-page card copy. An app without it gets no card yet.
+    // One or two sentences, used as the description search results and shared links show.
     summary: z.string().optional(),
     // Whether /<slug>/ is a landing page. Legal pages link back only when it is.
     landingPage: z.boolean().default(false),
