@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build && tests/check-url-contract.sh dist",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "python3 tests/test_import_app.py"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",

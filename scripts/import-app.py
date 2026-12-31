@@ -20,8 +20,10 @@ Everything it writes is generated: change the source in the app's repo and run
 this again, never edit the output by hand (SPEC › Principles). It runs on the
 user's Mac, where the sibling repos live; the deploy only reads its output.
 
-A What's New block counts as shipped when MARKETING.md marks it "(shipped)", or
-when its version is the one Apple's lookup endpoint says is live now.
+A What's New block counts as shipped when its MARKETING.md heading says so, as in
+"(shipped)" or "(iOS, shipped)", or when its version is the one Apple's lookup
+endpoint says is live now. Release dates and versions from earlier imports are
+kept, because neither source gives them again.
 """
 import argparse
 import json
@@ -101,26 +103,39 @@ def live_version(app_store_id):
     return results[0]
 
 
-def releases(markdown, live):
+def releases(markdown, live, earlier=()):
+    """The versions the public has had, newest first, one entry each.
+
+    `earlier` is the last import's list. Apple's lookup gives only the live
+    version's date, and an app's first version has no notes in MARKETING.md, so
+    dates and versions known from earlier imports are carried over.
+    """
     # A first version has no What's New: App Store Connect doesn't offer the field.
     text = section(markdown, "What's New") if "\n## What's New\n" in markdown else ""
     headings = list(re.finditer(r"^\*\*(?:Draft|Previous)[^v*]*v([\d.]+)[^*]*\*\*", text, re.M))
-    versions = []
+    found, mac_notes = {}, set()
     for index, heading in enumerate(headings):
-        end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
-        body = text[heading.start():end]
-        version = heading.group(1)
-        shipped = "(shipped)" in heading.group(0) or version == live["version"]
-        if not shipped:
+        label, version = heading.group(0), heading.group(1)
+        if not re.search(r"(?<!not )\bshipped\b", label) and version != live["version"]:
             continue
-        entry = {"version": version, "blocks": blocks(first_fence(body))}
-        if version == live["version"]:
-            entry["date"] = live["currentVersionReleaseDate"][:10]
-        versions.append(entry)
-    if not any(entry["version"] == live["version"] for entry in versions):
-        # The live version has no notes of its own, as on a first release.
-        versions.insert(0, {"version": live["version"], "date": live["currentVersionReleaseDate"][:10], "blocks": []})
-    return versions
+        # A version whose Mac notes differ has a block for each. The page shows
+        # one entry per version, with the iPhone and iPad text.
+        mac_only = "Mac" in label and "iOS" not in label
+        if version in found and (mac_only or version not in mac_notes):
+            continue
+        (mac_notes.add if mac_only else mac_notes.discard)(version)
+        end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
+        found[version] = {"version": version, "blocks": blocks(first_fence(text[heading.start():end]))}
+    for entry in earlier:
+        known = found.setdefault(entry["version"], entry)
+        if "date" in entry:
+            known["date"] = entry["date"]
+    if live["version"] not in found:
+        if found:
+            fail(f"MARKETING.md has no What's New for {live['version']}, the version on the App Store")
+        found[live["version"]] = {"version": live["version"], "blocks": []}
+    found[live["version"]]["date"] = live["currentVersionReleaseDate"][:10]
+    return sorted(found.values(), key=lambda entry: [int(n) for n in entry["version"].split(".")], reverse=True)
 
 
 def longest_side(path):
@@ -166,7 +181,9 @@ def main():
         "promotionalText": first_fence(section(markdown, "Promotional Text")),
         "description": blocks(first_fence(section(markdown, "Description"))),
     }
-    release_list = {"liveVersion": live["version"], "versions": releases(markdown, live)}
+    imported = SITE / "src/content/releases" / f"{args.slug}.json"
+    earlier = json.loads(imported.read_text(encoding="utf-8"))["versions"] if imported.exists() else []
+    release_list = {"liveVersion": live["version"], "versions": releases(markdown, live, earlier)}
 
     for folder, data in (("listings", listing), ("releases", release_list)):
         out = SITE / "src/content" / folder / f"{args.slug}.json"

@@ -1,6 +1,183 @@
 {
-  "liveVersion": "2.1.1",
+  "liveVersion": "2.3.1",
   "versions": [
+    {
+      "version": "2.3.1",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Discboard 2.3.1 lets you veto songs you never want to hear, keeps track of the boards you're working on, and helps you rate as you listen."
+        },
+        {
+          "type": "h",
+          "text": "Veto"
+        },
+        {
+          "type": "p",
+          "text": "Some songs you never want to hear: the skit between tracks, the one song on a favorite album that grates. Veto a song from its menu in any track list, by pressing and holding the heart on the player, in CarPlay, on Apple Watch or with Siri, and it never plays again, whether or not the playback filter is on. The album stays whole on your board, with the song struck through, and vetoes follow you to all your devices. Choose Unveto to bring a song back."
+        },
+        {
+          "type": "h",
+          "text": "Pending Share and Last Edited"
+        },
+        {
+          "type": "p",
+          "text": "Sharing albums into Discboard no longer jumps you to the board you shared into. Boards with albums waiting to be placed appear in a new Pending Share section at the top of your boards list, with how many are left to place. Beneath Last Listened, a new Last Edited section takes you straight back to the board you changed most recently."
+        },
+        {
+          "type": "h",
+          "text": "Shares that wait for you"
+        },
+        {
+          "type": "p",
+          "text": "Albums you share into Discboard are no longer lost when they don't fit in the free tier. They wait, and they're added the moment you subscribe, or you can choose to keep them for later or discard them."
+        },
+        {
+          "type": "h",
+          "text": "Rate as you listen"
+        },
+        {
+          "type": "p",
+          "text": "Drag the playback filter's stars all the way down to zero to play only the songs you haven't rated yet, and work through your library rating as you go. Turn on the heart too and your favorites play as well. In CarPlay, choose Unrated Only under Minimum Rating. Discboard can also remind you to export your ratings and favorites to Music, after a number of new ratings or on a schedule you choose in Settings, under Ratings."
+        },
+        {
+          "type": "h",
+          "text": "Also in 2.3.1"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "An AirPlay button in the full player, for choosing where your music plays",
+            "Each board remembers whether you last viewed it as a board, a list or a grid",
+            "Albums no longer sometimes show another album's track list, most often in CarPlay",
+            "Swiping around a board on iPhone works every time again",
+            "Albums you add several at a time are spread out so more of each cover shows",
+            "On iPad in portrait, Discboard opens a board at launch",
+            "The last albums in List and Grid no longer hide behind the player",
+            "Spotlight and Siri always find your boards as they are now",
+            "More of the app is translated into every supported language, and several translations read better",
+            "Performance and stability improvements"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thanks for listening — keep the feedback coming."
+        }
+      ],
+      "date": "2026-12-23"
+    },
+    {
+      "version": "2.3",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Discboard 2.3 lets you veto songs you never want to hear, and keeps track of the boards you're working on."
+        },
+        {
+          "type": "h",
+          "text": "Veto"
+        },
+        {
+          "type": "p",
+          "text": "Some songs you never want to hear: the skit between tracks, the one song on a favorite album that grates. Veto a song from its menu in any track list, by pressing and holding the heart on the player, in CarPlay, on Apple Watch or with Siri, and it never plays again, whether or not the playback filter is on. The album stays whole on your board, with the song struck through, and vetoes follow you to all your devices. Choose Unveto to bring a song back."
+        },
+        {
+          "type": "h",
+          "text": "Pending Share and Last Edited"
+        },
+        {
+          "type": "p",
+          "text": "Sharing albums into Discboard no longer jumps you to the board you shared into. Boards with albums waiting to be placed appear in a new Pending Share section at the top of your boards list, with how many are left to place. Beneath Last Listened, a new Last Edited section takes you straight back to the board you changed most recently."
+        },
+        {
+          "type": "h",
+          "text": "Shares that wait for you"
+        },
+        {
+          "type": "p",
+          "text": "Albums you share into Discboard are no longer lost when they don't fit in the free tier. They wait, and they're added the moment you subscribe, or you can choose to keep them for later or discard them."
+        },
+        {
+          "type": "h",
+          "text": "Also in 2.3"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "An AirPlay button in the full player on iPhone and iPad, for choosing where your music plays",
+            "Swiping around a board on iPhone works every time again",
+            "Albums you add several at a time are spread out so more of each cover shows",
+            "On iPad in portrait, Discboard opens a board at launch",
+            "The last albums in List and Grid no longer hide behind the player",
+            "Exporting ratings to Music.app on a Mac finds more of your songs, and adds a rated song to your library when its album isn't there yet",
+            "Spotlight and Siri always find your boards as they are now",
+            "More of the app is translated into every supported language",
+            "Performance and stability improvements"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thanks for listening — keep the feedback coming."
+        }
+      ]
+    },
+    {
+      "version": "2.2",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Discboard 2.2 puts the board you last played at the top of your list, and lets you sort your boards your way."
+        },
+        {
+          "type": "h",
+          "text": "Last Listened"
+        },
+        {
+          "type": "p",
+          "text": "The discboard you last played from now sits at the top of your boards list on iPhone, iPad, Mac, CarPlay and Apple Watch. It follows you through iCloud, so a board you played in the car is waiting at the top on your iPad."
+        },
+        {
+          "type": "h",
+          "text": "Sort your boards your way"
+        },
+        {
+          "type": "p",
+          "text": "In List, Grid and CarPlay, order a board's albums by Date Added, Rating or Play Count, alongside album, artist and release date. Every order now runs either way, so you can list albums Z to A, or newest release first."
+        },
+        {
+          "type": "h",
+          "text": "More in List and Grid"
+        },
+        {
+          "type": "p",
+          "text": "Long-press an album, or right-click it on a Mac, for the same menu the board has: Play, Add to Library, Reload album art, Diagnose, Move To and Remove."
+        },
+        {
+          "type": "h",
+          "text": "Also in 2.2"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tap the song, artist or album under the player's artwork to jump to that song in the track list",
+            "Favorite now sits with the star ratings, in the app and in CarPlay",
+            "Songs you rate out of the playback filter are skipped right away, with a setting to let them finish",
+            "The board you last shared into comes first in the share sheet",
+            "Settings, reorganized into clearer sections",
+            "Smoother playback on the Mac",
+            "Scroll boards with a trackpad or mouse wheel on iPad and Mac",
+            "Imports of your own audio files keep going in the background",
+            "Tapping a song in CarPlay or the player's track list always plays it, or tells you why it can't",
+            "Clearer messages when you restore a purchase",
+            "Performance and stability improvements"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thanks for listening — keep the feedback coming."
+        }
+      ]
+    },
     {
       "version": "2.1.1",
       "blocks": [

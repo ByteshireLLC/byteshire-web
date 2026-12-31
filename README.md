@@ -25,7 +25,7 @@ An app with `landingPage: true` and an imported release history also gets `/<app
 scripts/import-app.py discboard
 ```
 
-This reads the app's `MARKETING.md`, its raw app captures and the art its landing page plays with from its sibling repos (locations in `scripts/app-sources.json`). It writes `src/content/listings/<app>.json`, `src/content/releases/<app>.json`, `src/assets/apps/<app>/` and `public/fonts/<app>/`, plus Apple's device bezels from Koubou's frame cache into `src/assets/frames/`, where `src/components/Device.astro` shows captures inside them. Those files are generated: change the copy in the app's repo and import again, never edit them here. A What's New block is public once `MARKETING.md` marks it shipped, or once Apple's lookup endpoint reports its version live. Run it after each App Store release, then build and commit.
+This reads the app's `MARKETING.md`, its raw app captures and the art its landing page plays with from its sibling repos (locations in `scripts/app-sources.json`). It writes `src/content/listings/<app>.json`, `src/content/releases/<app>.json`, `src/assets/apps/<app>/` and `public/fonts/<app>/`, plus Apple's device bezels from Koubou's frame cache into `src/assets/frames/`, where `src/components/Device.astro` shows captures inside them. Those files are generated: change the copy in the app's repo and import again, never edit them here. A What's New block is public once `MARKETING.md` marks it shipped, or once Apple's lookup endpoint reports its version live. Each version is one entry: when the iPhone and Mac notes differ, the page shows the iPhone and iPad text. Release dates, and versions `MARKETING.md` has no notes for, carry over from the last import, because Apple's lookup gives only the live version's date. Run it after each App Store release, then build and commit.
 
 ## The URLs are load-bearing — do not break them
 
@@ -55,6 +55,7 @@ Requires Node 22.23.4 or later (`brew install node`).
 npm install
 npm run dev        # live-reloading dev server at http://localhost:4321
 npm run build      # type check, build to dist/, check the URL contract
+npm test           # tests for scripts/import-app.py
 npm run preview    # serve dist/
 ```
 

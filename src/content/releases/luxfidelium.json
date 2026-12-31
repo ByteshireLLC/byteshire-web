@@ -1,6 +1,45 @@
 {
-  "liveVersion": "1.0",
+  "liveVersion": "1.0.3",
   "versions": [
+    {
+      "version": "1.0.3",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bug fixes."
+        }
+      ],
+      "date": "2026-12-18"
+    },
+    {
+      "version": "1.0.2",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "A new Hymns category, after Litanies, opens with the medieval carol Verbum caro factum est, in Latin, English and Spanish. From the First Sunday of Advent until the Baptism of the Lord, Home features it in a section of its own above your pins, dressed in the season's colors.",
+            "Headings now appear in the app's accent color, and bold words lean toward it, in prayers and in pages such as Getting Started and Rosary How To.",
+            "Bold and italic words next to punctuation display more reliably.",
+            "The app keeps your place better while a page is changing."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Make prayer text larger or smaller, from 50% to 300%, without changing your phone's text size. On iPhone, tap the \"…\" button at the top of a prayer. On iPad, use the text size button, or ⌘+, ⌘− and ⌘0 on a keyboard. The size covers every prayer, Pray Mode included.",
+            "Restore Purchases now tells you what happened: your subscription was restored, none was found for your Apple Account, or why the App Store couldn't check. Its messages appear in your phone's language.",
+            "The Premium screen is simpler, with one close button at the top.",
+            "Long pages, such as Getting Started and the litanies, no longer jump by a line the first time they move.",
+            "More of the app now appears in your phone's language, including the text size controls, several buttons and the labels VoiceOver reads."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.0",
       "date": "2026-11-07",
