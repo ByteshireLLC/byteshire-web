@@ -10,7 +10,8 @@
     "check": "astro check",
     "build": "astro check && astro build && tests/check-url-contract.sh dist",
     "preview": "astro preview",
-    "test": "python3 tests/test_import_app.py"
+    "test": "python3 tests/test_import_app.py",
+    "look": "npm run build && playwright test && node tests/look/lighthouse.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
@@ -21,7 +22,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.0",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.9.1",
     "typescript": "6.0.3"
   }
 }

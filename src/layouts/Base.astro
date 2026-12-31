@@ -51,8 +51,9 @@ const appIcons = import.meta.glob<{ default: ImageMetadata }>("../assets/apps/*/
 const iconSource = app ? appIcons[`../assets/apps/${app.id}/icon.jpg`]?.default : undefined;
 const favicon = iconSource ? await getImage({ src: iconSource, width: 64, format: "png" }) : undefined;
 const touchIcon = iconSource ? await getImage({ src: iconSource, width: 180, format: "png" }) : undefined;
-// Studio pages list every app that has a page of its own, as the home page does.
-const appsWithLandingPages = app ? [] : (await getCollection("apps")).filter((entry) => entry.data.landingPage);
+// Pages with the studio's header, an app's legal pages included when it has no
+// landing page yet, list every app that has one, as the home page does.
+const appsWithLandingPages = app?.data.landingPage ? [] : (await getCollection("apps")).filter((entry) => entry.data.landingPage);
 ---
 <!DOCTYPE html>
 <html lang="en" class:list={{ branded: !!brand, "branded-light": brand?.scheme === "light" }} style={brandStyle}>
@@ -91,8 +92,8 @@ const appsWithLandingPages = app ? [] : (await getCollection("apps")).filter((en
         </nav>
       ) : (
         <a class="brand" href="/">Byteshire</a>
-        <nav class="site-nav">
-          <a href="/discboard/">Discboard</a>
+        <nav class="site-nav" aria-label="Apps">
+          {appsWithLandingPages.map((entry) => <a href={`/${entry.id}/`}>{entry.data.name}</a>)}
         </nav>
       )}
     </div>
@@ -112,7 +113,7 @@ const appsWithLandingPages = app ? [] : (await getCollection("apps")).filter((en
         </nav>
         <p class="copyright">{app.data.name} is made by <a href="/">Byteshire</a>. © {year} Byteshire LLC</p>
       ) : (
-        <nav class="footer-links">
+        <nav class="footer-links" aria-label="Byteshire links">
           {appsWithLandingPages.map((entry) => <a href={`/${entry.id}/`}>{entry.data.name}</a>)}
           <a href="mailto:info@byteshire.com">Contact</a>
         </nav>

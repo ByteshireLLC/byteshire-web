@@ -97,16 +97,18 @@ const sample = {
       <p>Every cover is a real CD jewel case: translucent shell, ribbed spine. Tap it and it lifts off the board and opens to every track. Tap a track and it plays through Apple Music.</p>
       <p class="hint">Go on — tap the case.</p>
     </div>
-    <button class="jewel" type="button" aria-pressed="false" aria-label={`Flip the jewel case for ${sample.title} to see its track list`}>
-      <span class="jewel-inner">
-        <span class="jewel-front"><Image src={coverImages[0]} widths={[400, 760]} sizes="(max-width: 760px) 86vw, 380px" alt="" /></span>
-        <span class="jewel-back">
+    <div class="jewel">
+      <div class="jewel-inner">
+        <div class="jewel-front"><Image src={coverImages[0]} widths={[400, 760]} sizes="(max-width: 760px) 86vw, 380px" alt="" /></div>
+        <div class="jewel-back">
           <strong>{sample.title}</strong>
           <em>{sample.artist}</em>
           <ol>{sample.tracks.map(([title, length]) => <li><span>{title}</span><span>{length}</span></li>)}</ol>
-        </span>
-      </span>
-    </button>
+        </div>
+      </div>
+      {/* Laid over the case instead of around it, so screen readers can read the track list. */}
+      <button class="jewel-flip" type="button" aria-pressed="false" aria-label={`Flip the jewel case for ${sample.title} to see its track list`}></button>
+    </div>
   </section>
 
   <section class="duo">
@@ -169,7 +171,7 @@ const sample = {
       update();
     }
   }
-  document.querySelectorAll<HTMLButtonElement>(".jewel").forEach((button) => {
+  document.querySelectorAll<HTMLButtonElement>(".jewel-flip").forEach((button) => {
     button.addEventListener("click", () => {
       button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
     });
@@ -183,7 +185,11 @@ const sample = {
   .spread { height: 260vh; position: relative; }
   .spread.still { height: auto; }
   .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-  .spread.still .stage { position: relative; }
+  /* With Reduce Motion the covers are already spread and the phone is up, so the
+     headline gets room of its own above them instead of fading away. */
+  .spread.still .stage { position: relative; height: calc(100vh + 12rem); }
+  .spread.still .headline { top: 3rem; opacity: 1; transform: none; }
+  .spread.still .headline p { display: none; }
   .headline {
     position: absolute; top: 9vh; left: 0; right: 0; text-align: center; z-index: 20; padding: 0 20px;
     opacity: calc(1 - var(--p) * 1.6);
@@ -222,18 +228,19 @@ const sample = {
   .flip h2, .duo h2, .everywhere h2, .tiles h2, .plans h2 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; margin: 0 0 16px; }
   .flip p, .duo p, .everywhere p { font-size: 1.15rem; line-height: 1.6; color: var(--brand-muted); }
   .hint { font-family: var(--brand-font); color: var(--brand-highlight) !important; }
-  .jewel { all: unset; cursor: pointer; perspective: 1400px; width: min(380px, 100%); aspect-ratio: 1; justify-self: center; }
-  .jewel:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 8px; }
+  .jewel { position: relative; perspective: 1400px; width: min(380px, 100%); aspect-ratio: 1; justify-self: center; }
+  .jewel-flip { all: unset; position: absolute; inset: 0; cursor: pointer; }
+  .jewel-flip:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 8px; }
   .jewel-inner { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .jewel[aria-pressed="true"] .jewel-inner { transform: rotateY(180deg) translateZ(20px); }
+  .jewel:has(.jewel-flip[aria-pressed="true"]) .jewel-inner { transform: rotateY(180deg) translateZ(20px); }
   .jewel-front, .jewel-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); }
   .jewel-front img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .jewel-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 45%); }
-  .jewel-back { transform: rotateY(180deg); background: #ece9f5; color: #1b1830; padding: 22px 24px; box-sizing: border-box; display: flex; flex-direction: column; }
+  .jewel-back { transform: rotateY(180deg); background: #ece9f5; color: #1b1830; padding: 22px 24px; box-sizing: border-box; display: flex; flex-direction: column; line-height: 1.35; }
   .jewel-back strong { font-family: var(--brand-font); font-size: 1.3rem; }
   .jewel-back em { font-style: normal; color: #5a5577; margin-bottom: 10px; }
   .jewel-back ol { margin: 0; padding: 0; list-style: none; counter-reset: track; font-size: 0.92rem; }
-  .jewel-back li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #d6d2e6; counter-increment: track; }
+  .jewel-back li { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid #d6d2e6; counter-increment: track; }
   .jewel-back li span:first-child::before { content: counter(track) ". "; color: #6b6688; }
 
   .duo { max-width: 1000px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }

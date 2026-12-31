@@ -32,11 +32,13 @@ a { color: var(--color-accent); }
 /* Header & footer */
 .site-header { border-bottom: 1px solid var(--color-border); }
 .site-header .wrap {
-  display: flex; align-items: center; justify-content: space-between;
+  /* The menu drops to a second line on a phone too narrow for both. */
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px;
   padding-top: 16px; padding-bottom: 16px;
 }
 .brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--color-text); }
-.site-nav a { margin-left: 18px; text-decoration: none; }
+.site-nav { display: flex; gap: 18px; }
+.site-nav a { text-decoration: none; }
 
 .site-footer {
   border-top: 1px solid var(--color-border);
@@ -112,10 +114,11 @@ a { color: var(--color-accent); }
 .product-card h2 { margin: 0 0 8px; }
 .product-card p { color: var(--color-muted); margin: 0 0 12px; }
 .product-link { color: var(--color-accent); font-weight: 600; }
-.home-contact { padding: 32px 0; color: var(--color-muted); }
+.home-products { display: grid; gap: 20px; }
+.home-contact { padding-block: 32px; color: var(--color-muted); }
 
 /* Legal pages */
-.legal { padding: 40px 0 16px; }
+.legal { padding-block: 40px 16px; }
 .legal h1 { font-size: 2rem; }
 .legal h2 { font-size: 1.3rem; margin-top: 1.8em; }
 .legal h3 { font-size: 1.1rem; }
@@ -197,8 +200,7 @@ a { color: var(--color-accent); }
 .branded .brand { white-space: nowrap; }
 .site-nav { white-space: nowrap; }
 @media (max-width: 480px) {
-  .site-header .wrap { gap: 12px; }
-  .site-nav a { margin-left: 12px; }
+  .site-nav { gap: 12px; }
   .branded .brand { font-size: 1rem; }
   .branded .site-nav { font-size: 0.9rem; }
 }

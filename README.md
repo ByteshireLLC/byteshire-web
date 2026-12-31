@@ -56,10 +56,21 @@ npm install
 npm run dev        # live-reloading dev server at http://localhost:4321
 npm run build      # type check, build to dist/, check the URL contract
 npm test           # tests for scripts/import-app.py
+npm run look       # build, then screenshot and check every kind of page (see below)
 npm run preview    # serve dist/
 ```
 
 The dev server doesn't serve the passthrough files (board files, wallpapers, the association file); `npm run build` then `npm run preview` does.
+
+## Checking how pages look
+
+`npm run look` builds the site and opens one page of each kind in a hidden browser. It runs on a Mac before a page change is pushed; the deploy doesn't run it. It needs its browser once: `npx playwright install chromium`.
+
+- **Screenshots** go to `look/`, one per page at phone and desktop widths in light and dark, plus Discboard's spread at three points of its scroll. Look at them: the command can't tell whether a page is beautiful.
+- **Accessibility problems, missing images and sideways scrolling** fail the command. The rules are axe's WCAG A and AA sets and its best practices.
+- **Lighthouse limits** for the home page and each landing page are in `tests/look/lighthouse.mjs`: performance, accessibility, largest paint, layout shift and page weight.
+
+The pages it opens are listed in `tests/look/pages.ts`. Add a new kind of page, or a new landing page, there.
 
 ## Deploy
 
