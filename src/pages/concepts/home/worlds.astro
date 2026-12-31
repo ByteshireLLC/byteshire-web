@@ -1,0 +1,178 @@
+---
+// Home page concept C, "Four worlds". The screen is divided among the apps, each a
+// window into its own world in its own colors. Scrolling opens them wide, one after
+// another. With reduced motion, or no JavaScript, each world is a screen of its own.
+import { Image } from "astro:assets";
+import Base from "../../../layouts/Base.astro";
+import Device from "../../../components/Device.astro";
+import ConceptSwitch from "../../../components/ConceptSwitch.astro";
+import { homeApps } from "../../../lib/homeconcepts";
+import Tree from "../../../assets/studio/tree.svg";
+import Wordmark from "../../../assets/studio/wordmark.svg";
+import glass from "../../../assets/apps/luxfidelium/props/brand/glass.svg";
+import light from "../../../assets/apps/luxfidelium/props/brand/light.svg";
+import lights from "../../../assets/apps/luxfidelium/props/brand/lights.svg";
+import tracery from "../../../assets/apps/luxfidelium/props/brand/tracery.svg";
+import rune from "../../../assets/apps/cirth/props/brand/md.svg";
+import ton618 from "../../../assets/apps/gravitas/large/ton-618.jpg";
+
+const covers = Object.values(import.meta.glob<{ default: ImageMetadata }>("../../../assets/apps/discboard/props/covers/*.jpg", { eager: true })).map((module) => module.default);
+const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+const fonts: Record<string, string> = { discboard: 'Fredoka, var(--font-sans)' };
+// Lux Fidelium's pages are light, but its window here is the rose window in the dark.
+const inks: Record<string, [string, string]> = { luxfidelium: ["#fff4e6", "#f3c46b"] };
+const font = (app: (typeof homeApps)[number]) => {
+  const face = app.data.brand?.font;
+  return fonts[app.id] ?? (face ? `"${face.family}", ${face.fallback}` : "var(--font-sans)");
+};
+---
+<Base title="Home page concept: Four worlds">
+  <meta slot="head" name="robots" content="noindex">
+  <header slot="header" class="bar">
+    <a href="/" aria-label="Byteshire"><Tree class="bar-mark" aria-hidden="true" /><Wordmark class="bar-word" aria-hidden="true" /></a>
+    <h1>Apps for iPhone, iPad, Mac and Apple Watch</h1>
+  </header>
+
+  <section class="worlds" data-worlds style={`--count: ${homeApps.length}`} aria-label="Apps">
+    {/* Before the first paint: switching on later flashes, and Safari leaves the old picture up. */}
+    <script is:inline>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.currentScript.parentElement.classList.add("moving");</script>
+    <div class="stage">
+      {homeApps.map((app) => {
+        const brand = app.data.brand!;
+        const [ink, glow] = inks[app.id] ?? [brand.text, brand.highlight];
+        return (
+          <a class={`pane ${app.id}`} data-pane href={`/${app.id}/`} style={`--top: ${brand.backgroundTop}; --bottom: ${brand.backgroundBottom}; --ink: ${ink}; --glow: ${glow}; --tint: ${brand.accent}; --face: ${font(app)}`}>
+            <span class="scene" aria-hidden="true">
+              {app.id === "discboard" && covers.map((cover) => <Image src={cover} width={220} densities={[1, 2]} alt="" loading="eager" />)}
+              {app.id === "luxfidelium" && [glass, light, lights, tracery].map((layer) => <img src={layer.src} alt="" />)}
+              {app.id === "cirth" && <span class="rune" style={`--rune: url("${rune.src}")`}></span>}
+              {app.id === "gravitas" && <Image src={ton618} widths={[960, 1440, 2064]} sizes="(max-width: 760px) 150vw, 80vw" quality={65} alt="" loading="eager" />}
+            </span>
+            <span class="tab"><Image class="icon" src={app.icon} width={120} densities={[1, 2, 3]} alt="" loading="eager" /><span class="spine" aria-hidden="true">{app.data.name}</span></span>
+            <span class="told">
+              <h2>{app.data.name}</h2>
+              <span class="line">{app.line}</span>
+              <span class="more">See {app.data.name} <span aria-hidden="true">→</span></span>
+            </span>
+            <span class="phone"><Device frame="iphone-17-pro-silver-portrait" screens={[app.phone]} sizes="(max-width: 760px) 40vw, 300px" alt={app.alt} eager /></span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="end">
+    <Tree class="end-mark" aria-hidden="true" />
+    <h2>{words[homeApps.length]} apps. One small studio.</h2>
+    <p>Questions? Email <a href="mailto:info@byteshire.com">info@byteshire.com</a>.</p>
+  </section>
+  <ConceptSwitch current="worlds" />
+</Base>
+
+<script>
+  // The scroll starts with every pane equal, then opens each in turn. A pane reached
+  // with the keyboard opens at once, wherever the scroll is.
+  const worlds = document.querySelector<HTMLElement>("[data-worlds]")!;
+  const stage = worlds.querySelector<HTMLElement>(".stage")!;
+  const panes = [...worlds.querySelectorAll<HTMLElement>("[data-pane]")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+  const draw = () => {
+    if (still.matches) return;
+    const room = worlds.offsetHeight - stage.offsetHeight;
+    const passed = clamp((stage.getBoundingClientRect().top - worlds.getBoundingClientRect().top) / room) * panes.length;
+    // Rest on each open world for the middle of its stretch, and move between them.
+    const from = Math.min(Math.floor(passed), panes.length - 1);
+    const move = clamp((passed - from - 0.15) / 0.55);
+    const position = from + move * move * (3 - 2 * move);
+    const focused = panes.findIndex((pane) => pane.matches(":focus-visible"));
+    panes.forEach((pane, index) => {
+      const open = focused >= 0 ? Number(index === focused) : clamp(1 - Math.abs(position - (index + 1)));
+      // At the start the panes are evenly wide enough for their names, so the names lie flat.
+      const even = focused >= 0 ? 0 : clamp(1 - position);
+      pane.style.flexGrow = String(1 + open * 5);
+      pane.style.setProperty("--wide", String(open));
+      pane.style.setProperty("--open", String(clamp((open - 0.55) / 0.45)));
+      pane.style.setProperty("--slim", String(clamp(1 - open * 3) * clamp(1 - even * 2)));
+      pane.style.setProperty("--even", String(clamp(even * 2 - 1)));
+    });
+  };
+  const start = () => { worlds.classList.toggle("moving", !still.matches); draw(); };
+  still.addEventListener("change", start);
+  addEventListener("scroll", draw, { passive: true });
+  addEventListener("resize", draw);
+  stage.addEventListener("focusin", draw);
+  stage.addEventListener("focusout", draw);
+  start();
+</script>
+
+<style is:global>
+  @font-face { font-family: Fredoka; src: url("/fonts/discboard/Fredoka-Variable.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+  html:root { --color-accent: #006736; --bar: 68px; }
+  @media (prefers-color-scheme: dark) { html:root { color-scheme: dark; --color-accent: #7cc795; } }
+  .site-footer { margin-top: 0; padding-bottom: 88px; }
+</style>
+<style>
+  .bar { position: sticky; z-index: 5; top: 0; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(16px, 3vw, 40px); background: var(--color-bg); }
+  .bar a { display: flex; align-items: center; gap: 12px; color: var(--color-text); }
+  .bar-mark { width: 42px; height: 42px; color: var(--color-accent); }
+  .bar-word { width: 128px; height: auto; }
+  .bar h1 { margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.25; color: var(--color-muted); text-align: right; text-wrap: balance; }
+
+  .pane { position: relative; display: block; overflow: hidden; min-height: calc(100svh - var(--bar)); color: var(--ink); text-decoration: none; background: linear-gradient(var(--top), var(--bottom)); }
+  .pane:focus-visible { outline: 4px solid var(--glow); outline-offset: -8px; }
+  /* Each scene keeps the size of an open pane, so a pane opens like a curtain. */
+  .scene { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; }
+  .discboard .scene { inset: auto; left: 50%; top: 50%; width: max(110vw, 1000px); display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6vw; translate: -50% -50%; rotate: -12deg; opacity: 0.5; }
+  .discboard .scene img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 10px 24px rgb(0 0 0 / 0.45); }
+  .discboard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #12101f 8%, rgb(18 16 31 / 0.55) 55%, rgb(18 16 31 / 0.35)); }
+  .luxfidelium { background: radial-gradient(circle at 50% 38%, #a3405e, #2a0914 75%); }
+  .luxfidelium .scene img { position: absolute; left: 50%; top: 50%; width: 125vh; max-width: none; height: auto; translate: -50% -50%; opacity: 0.17; }
+  .rune { position: absolute; left: 50%; top: 46%; width: min(70vh, 60vw); aspect-ratio: 1; translate: -50% -50%; background: var(--tint); mask: var(--rune) center / contain no-repeat; opacity: 0.2; }
+  .gravitas .scene img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+  .gravitas::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #05040a 6%, rgb(5 4 10 / 0.75) 34%, transparent 66%); }
+
+  .tab, .told, .phone { position: absolute; z-index: 1; }
+  .icon { display: block; width: 100%; height: auto; border-radius: 22.5%; box-shadow: 0 16px 40px rgb(0 0 0 / 0.35); }
+  .tab { left: clamp(24px, 5vw, 72px); top: 9%; width: 104px; }
+  .spine { display: none; }
+  .told { left: clamp(24px, 5vw, 72px); bottom: max(92px, 13%); width: min(24rem, 44%); }
+  .told h2 { font: 600 clamp(2.4rem, 5vw, 4.4rem) / 1 var(--face); letter-spacing: -0.02em; margin: 0 0 16px; }
+  .line { display: block; font-size: 1.3rem; line-height: 1.4; margin-bottom: 18px; text-wrap: balance; }
+  .more { font-weight: 600; }
+  .pane:hover .more { text-decoration: underline; text-underline-offset: 4px; }
+  .phone { right: clamp(24px, 6vw, 90px); top: 50%; translate: 0 -50%; width: min(300px, 34vw, calc((100svh - var(--bar) - 90px) * 0.489)); }
+
+  .moving { height: calc(var(--count) * 110svh + 100svh); }
+  .moving .stage { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); display: flex; }
+  .moving .pane { flex: 1 1 0; min-width: 0; min-height: 0; }
+  /* The icon sits mid-pane when closed, and moves to the edge as the pane opens. */
+  .moving .tab { --edge: clamp(16px, 2.4vw, 40px); left: calc(50% + (var(--edge) - 50%) * var(--wide, 0)); translate: calc(-50% + 50% * var(--wide, 0)) 0; width: min(104px, 7.4vw); }
+  .moving .spine { display: block; position: absolute; left: 50%; top: calc(100% + 28px); translate: -50% 0; writing-mode: vertical-rl; white-space: nowrap; font: 600 1.7rem / 1 var(--face); opacity: var(--slim, 0); }
+  .moving .told { left: 0; width: 100%; padding: 0 clamp(16px, 2.4vw, 40px); }
+  .moving .told h2 { font-size: clamp(1.5rem, calc(1.5rem + 1.1vw), 2.6rem); white-space: nowrap; opacity: max(var(--open, 0), var(--even, 1)); scale: calc(1 + var(--open, 0) * 0.6); transform-origin: left bottom; }
+  .moving :is(.line, .more) { opacity: var(--open, 0); max-width: 22rem; white-space: normal; }
+  .moving .line { width: 26vw; min-height: 2.8em; }
+  .moving .phone { opacity: var(--open, 0); translate: 0 calc(-50% + (1 - var(--open, 0)) * 60px); }
+
+  .end { text-align: center; padding: 110px 24px 90px; }
+  .end-mark { width: 150px; height: 150px; color: var(--color-accent); }
+  .end h2 { font: 600 clamp(2.2rem, 5vw, 3.8rem) / 1.08 ui-serif, "New York", Georgia, serif; letter-spacing: -0.02em; margin: 30px 0 16px; text-wrap: balance; }
+  .end p { font-size: 1.15rem; color: var(--color-muted); margin: 0; }
+
+  @media (max-width: 760px) {
+    .bar-word { width: 104px; }
+    .bar-mark { width: 36px; height: 36px; }
+    .bar h1 { font-size: 0.8rem; }
+    .phone { right: 20px; width: min(40vw, calc((100svh - var(--bar)) * 0.3)); }
+    /* On a phone the worlds stack, and open downward. */
+    .moving .stage { flex-direction: column; }
+    .moving .tab { left: 20px; top: 14px; translate: none; width: clamp(52px, 8.5svh, 72px); }
+    .moving .spine { writing-mode: horizontal-tb; left: calc(100% + 16px); top: 50%; translate: 0 -50%; font-size: 1.5rem; opacity: max(var(--slim, 0), var(--even, 1)); }
+    .moving .told { bottom: 20px; padding: 0 20px; }
+    .moving .told h2 { font-size: 1.6rem; opacity: var(--open, 0); scale: 1; }
+    .moving .line { width: 44vw; font-size: 1.05rem; min-height: 0; }
+    .moving .pane:last-child .told { bottom: 76px; }
+  }
+</style>

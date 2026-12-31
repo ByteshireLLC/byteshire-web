@@ -80,6 +80,7 @@ const appsWithLandingPages = app?.data.landingPage ? [] : (await getCollection("
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <slot name="header">
   <header class="site-header">
     <div class="wrap">
       {app && app.data.landingPage ? (
@@ -98,6 +99,7 @@ const appsWithLandingPages = app?.data.landingPage ? [] : (await getCollection("
       )}
     </div>
   </header>
+  </slot>
   <main id="main">
     <slot />
   </main>

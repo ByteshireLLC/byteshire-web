@@ -1,0 +1,14 @@
+---
+// Jumps between the home page concepts while they're being compared. Goes away
+// with the concepts once one is picked.
+const { current } = Astro.props as { current: "tree" | "worlds" };
+const concepts = [["tree", "A · The tree"], ["worlds", "C · Four worlds"]] as const;
+---
+<nav class="switch" aria-label="Home page concepts">
+  {concepts.map(([id, name]) => <a href={`/concepts/home/${id}/`} aria-current={id === current ? "page" : undefined}>{name}</a>)}
+</nav>
+<style>
+  .switch { position: fixed; z-index: 50; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; padding: 4px; border-radius: 999px; background: #111; box-shadow: 0 6px 24px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.2); }
+  a { padding: 9px 16px; border-radius: 999px; color: #fff; font-size: 0.85rem; line-height: 1.2; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  [aria-current] { background: #fff; color: #111; }
+</style>
