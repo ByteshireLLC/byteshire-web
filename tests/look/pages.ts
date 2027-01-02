@@ -10,6 +10,7 @@ export const pages = [
   ...landingPages,
   "/discboard/whats-new/",
   "/discboard/support/",
+  "/discboard/press/",
   "/discboard-privacy/",
   "/luxfidelium/whats-new/",
   "/luxfidelium/support/",

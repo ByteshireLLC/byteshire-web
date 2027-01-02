@@ -11,6 +11,7 @@ Each app is described once, in `src/content/apps/<slug>.yaml`, and every page ab
 | `/` | `src/pages/index.astro` — Byteshire home, the tree in `src/components/HomeTree.astro`, one branch per app in `src/lib/homeapps.ts` |
 | `/concepts/home/<name>/` | The two home page concepts, kept out of search and the sitemap |
 | `/<app>/` | `src/pages/<app>/index.astro` — the app's landing page, such as `/discboard/` and `/cirth/`. Each is its own design; see `SPEC.md` |
+| `/discboard/press/` | `src/pages/discboard/press/index.astro` — Discboard 3.0's press page, out of search and the sitemap. Its downloads come from `press` in `scripts/app-sources.json`; a shared board screenshot or clip not imported yet shows as a labeled gap on this Mac and is left out of the published site |
 | `/<app>-privacy/`, `/<app>-terms/` | `src/content/legal/<app>-<kind>.md`, rendered by `src/pages/[page].astro` |
 | `/<app>/<channel>/` | the app's `shortLinks`, rendered by `src/pages/[app]/[channel].astro` — campaign short links (see below) |
 | `/discboards/<slug>/` | `discboards/<slug>/index.html` front matter, rendered by `src/pages/discboards/[slug]/index.astro` — promo boards |
@@ -26,7 +27,7 @@ An app with `landingPage: true` and an imported release history also gets `/<app
 scripts/import-app.py discboard
 ```
 
-This reads the app's `MARKETING.md`, its raw app captures and the art its landing page plays with from its sibling repos (locations in `scripts/app-sources.json`). It writes `src/content/listings/<app>.json`, `src/content/releases/<app>.json`, `src/assets/apps/<app>/` and `public/fonts/<app>/`, plus Apple's device bezels from Koubou's frame cache into `src/assets/frames/`, where `src/components/Device.astro` shows captures inside them. Those files are generated: change the copy in the app's repo and import again, never edit them here. A What's New block is public once `MARKETING.md` marks it shipped, or once Apple's lookup endpoint reports its version live. Each version is one entry: when the iPhone and Mac notes differ, the page shows the iPhone and iPad text. Release dates, and versions `MARKETING.md` has no notes for, carry over from the last import, because Apple's lookup gives only the live version's date. Run it after each App Store release, then build and commit.
+This reads the app's `MARKETING.md`, its raw app captures, the art its landing page plays with and any full-size press art from its sibling repos (locations in `scripts/app-sources.json`). It writes `src/content/listings/<app>.json`, `src/content/releases/<app>.json`, `src/assets/apps/<app>/` and `public/fonts/<app>/`, plus Apple's device bezels from Koubou's frame cache into `src/assets/frames/`, where `src/components/Device.astro` shows captures inside them. Those files are generated: change the copy in the app's repo and import again, never edit them here. A What's New block is public once `MARKETING.md` marks it shipped, or once Apple's lookup endpoint reports its version live. Each version is one entry: when the iPhone and Mac notes differ, the page shows the iPhone and iPad text. Release dates, and versions `MARKETING.md` has no notes for, carry over from the last import, because Apple's lookup gives only the live version's date. Run it after each App Store release, then build and commit.
 
 ## The URLs are load-bearing — do not break them
 

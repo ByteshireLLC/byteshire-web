@@ -1,0 +1,167 @@
+---
+// Discboard 3.0's press page (SPEC › Who it is for › "Press and curious visitors").
+// Apple's featuring nomination and the press emails link here, so this address
+// stays put. Until the user decides otherwise, the page is kept out of search and
+// nothing on the site links to it.
+//
+// The wording is the draft in the Claude Doc "Discboard 3.0 launch plan". The
+// pictures come from `press` in scripts/app-sources.json. Every cover is a
+// public-domain painting, never real album art.
+//
+// The App Store still has 2.x until release day, so there is no store badge and no
+// Smart App Banner: either would lead to a version without sharing. The public
+// TestFlight link stands in until then, and the store badge replaces it that day.
+import { getEntry } from "astro:content";
+import { getImage, Image } from "astro:assets";
+import Base from "../../../layouts/Base.astro";
+import Device from "../../../components/Device.astro";
+import ogImage from "../../../assets/apps/discboard/og.jpg";
+import icon from "../../../assets/apps/discboard/press/icon.png";
+import iphoneGravity from "../../../assets/apps/discboard/press/iphone-gravity.jpg";
+import iphoneNeonBloom from "../../../assets/apps/discboard/press/iphone-neon-bloom.jpg";
+import ipadFullPlayer from "../../../assets/apps/discboard/press/ipad-full-player.jpg";
+import macRoadTrip from "../../../assets/apps/discboard/press/mac-road-trip.jpg";
+
+const app = (await getEntry("apps", "discboard"))!;
+const og = await getImage({ src: ogImage, width: 1200, format: "jpg" });
+
+// Two pieces are made in Discboard's project and may not be here yet. Each shows
+// up as soon as the importer brings it in: press/shared-board.jpg and press/clip.mp4.
+const [sharedBoard] = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>("../../../assets/apps/discboard/press/shared-board.jpg", { eager: true }),
+).map((file) => file.default);
+const [clip] = Object.values(
+  import.meta.glob<string>("../../../assets/apps/discboard/press/clip.mp4", { eager: true, query: "?url", import: "default" }),
+);
+// A missing piece leaves a labeled gap on this Mac, for review. The published
+// site is built by GitHub, and leaves the gap out.
+const showGaps = !process.env.GITHUB_ACTIONS;
+
+const description = "Discboard lays out your Apple Music albums as covers on a board, arranged by hand and played from there. Version 3.0 lets people who know each other make one board together, each on their own devices.";
+const features = [
+  ["Shared discboards", "Invite someone through iCloud to edit a board with you, or only to look and listen. Each person plays the albums through their own Apple Music."],
+  ["Album queue", "Line up whole albums and let them play in order."],
+];
+const facts = [
+  ["Release date", "Thursday, February 4, 2027"],
+  ["Price", "Free, with room for 2 boards and 25 albums. Discboard Premium removes those limits for $2.99 a month or $19.99 a year in the US."],
+  ["Free in 3.0", "Sharing and the album queue are free."],
+  ["Runs on", "iPhone, iPad and Mac with iOS 26, iPadOS 26 or macOS 26, with an Apple Watch app and CarPlay."],
+  ["Music", "Playing albums needs an Apple Music subscription or the music in your own library."],
+  ["Made by", "Byteshire, a one-developer company."],
+];
+const phone = "iphone-17-pro-deep-blue-portrait";
+---
+<Base title="Discboard 3.0 for press" description={description} app={app} smartAppBanner={false} ogImage={new URL(og.src, Astro.site).toString()}>
+  <meta slot="head" name="robots" content="noindex">
+
+  <div class="press">
+    <header class="top">
+      <Image class="icon" src={icon} width={256} height={256} alt="Discboard’s app icon" loading="eager" />
+      <h1>Discboard 3.0: make a discboard together</h1>
+      <p class="lead">{description}</p>
+      <a class="button" href="https://testflight.apple.com/join/q83YdrWZ">Try it now on TestFlight</a>
+    </header>
+
+    {clip ? (
+      <video class="clip" src={clip} controls muted playsinline preload="metadata" aria-label="One shared board on an iPhone and an iPad. A cover moved on one moves on the other, and a new album lands on both."></video>
+    ) : showGaps && (
+      <div class="gap clip"><p><strong>The clip goes here</strong><br />About 20 seconds: an iPhone and an iPad showing one board</p></div>
+    )}
+
+    <section>
+      <h2>What’s new in 3.0</h2>
+      <div class="features">
+        {features.map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}
+      </div>
+    </section>
+
+    <section>
+      <h2>The facts</h2>
+      <dl>
+        {facts.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+        <div><dt>Contact</dt><dd><a href="mailto:info@byteshire.com?subject=Discboard%203.0">info@byteshire.com</a></dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Screenshots and icon</h2>
+      <p class="note">Each link downloads the full-size file, without the device frame. The album covers are public-domain paintings, and the albums are made up.</p>
+      <ul class="shots">
+        {sharedBoard ? (
+          <li class="full">
+            <Image class="plain" src={sharedBoard} widths={[640, 1200, 2000]} sizes="(max-width: 1040px) 92vw, 1000px" alt="A shared board in Discboard" />
+            <a href={sharedBoard.src} download="Discboard-Shared-Board.jpg">Download the shared board</a>
+          </li>
+        ) : showGaps && (
+          <li class="full"><div class="gap"><p><strong>The shared board screenshot goes here</strong></p></div></li>
+        )}
+        <li>
+          <Device frame={phone} screens={[iphoneGravity]} sizes="(max-width: 700px) 44vw, 260px" alt="Discboard on iPhone: small covers arranged around a large one on a starfield" />
+          <a href={iphoneGravity.src} download="Discboard-iPhone-Gravity.jpg">Download iPhone 1</a>
+        </li>
+        <li>
+          <Device frame={phone} screens={[iphoneNeonBloom]} sizes="(max-width: 700px) 44vw, 260px" alt="Discboard on iPhone: covers in a ring on a violet wallpaper, with a track playing" />
+          <a href={iphoneNeonBloom.src} download="Discboard-iPhone-Neon-Bloom.jpg">Download iPhone 2</a>
+        </li>
+        <li class="wide">
+          <Device frame="ipad-pro-13-m4-space-gray-landscape" screens={[ipadFullPlayer]} sizes="(max-width: 700px) 92vw, 440px" alt="Discboard on iPad: the full player open beside the list of boards, with the album’s ten tracks" />
+          <a href={ipadFullPlayer.src} download="Discboard-iPad-Full-Player.jpg">Download iPad</a>
+        </li>
+        <li class="full">
+          <Image class="plain" src={macRoadTrip} widths={[640, 1200, 2000]} sizes="(max-width: 1040px) 92vw, 1000px" alt="Discboard on the Mac: a board of eight covers on weathered wood, with every board listed in the sidebar" />
+          <a href={macRoadTrip.src} download="Discboard-Mac-Road-Trip.jpg">Download Mac</a>
+        </li>
+        <li class="full icon-row">
+          <Image class="icon" src={icon} width={192} height={192} alt="" />
+          <a href={icon.src} download="Discboard-Icon.png">Download the icon, 1024 pixels</a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .press { max-width: 1040px; margin: 0 auto; padding: 64px 20px 32px; }
+  .top { max-width: 780px; margin: 0 auto; text-align: center; }
+  .press :global(.icon) { width: 128px; height: 128px; border-radius: 22.5%; }
+  h1 { font-size: clamp(2.1rem, 5.6vw, 3.5rem); line-height: 1.08; margin: 24px 0 20px; text-wrap: balance; }
+  .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.55; color: var(--brand-muted); margin: 0; text-wrap: pretty; }
+  .top .button { margin-top: 28px; }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.15; margin: 0 0 24px; }
+  section { margin-top: 88px; }
+
+  .clip { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 56px; border-radius: 16px; background: #000; }
+  .gap { display: grid; place-items: center; text-align: center; padding: 24px; border: 2px dashed var(--brand-accent); border-radius: 16px; background: transparent; color: var(--brand-muted); }
+  .gap strong { color: var(--brand-text); }
+  .shots .gap { min-height: 320px; }
+
+  .features { display: grid; grid-template-columns: 3fr 2fr; gap: 24px 56px; }
+  .features h3 { font-size: 1.3rem; margin: 0 0 6px; color: var(--brand-highlight); }
+  .features p { margin: 0; text-wrap: pretty; }
+
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 10rem 1fr; gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--color-border); }
+  dt { color: var(--brand-muted); }
+  dd { margin: 0; max-width: 42em; }
+
+  .note { color: var(--brand-muted); margin: -12px 0 32px; max-width: 42em; }
+  .shots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 2.1fr; gap: 48px 32px; align-items: end; }
+  .shots li > a { display: inline-block; margin-top: 14px; padding-block: 4px; }
+  .shots .full { grid-column: 1 / -1; }
+  /* A Mac capture's corners are see-through, and JPEG turns them white. */
+  .shots :global(.plain) { display: block; width: 100%; height: auto; border-radius: 1.2%/1.92%; }
+  .icon-row { display: flex; align-items: center; gap: 24px; }
+  .shots .icon-row :global(.icon) { width: 96px; height: 96px; }
+  .shots .icon-row a { margin: 0; }
+
+  @media (max-width: 700px) {
+    .press { padding-top: 40px; }
+    section { margin-top: 64px; }
+    .features { grid-template-columns: 1fr; }
+    dl div { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+    .shots .wide { grid-column: 1 / -1; }
+    .shots .gap { min-height: 200px; }
+  }
+</style>

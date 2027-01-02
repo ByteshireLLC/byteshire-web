@@ -1,5 +1,5 @@
 {
-  "_comment": "Where scripts/import-app.py finds each app's copy and art. Paths are relative to the app's -assets worktree, beside this repo, unless noted. captures: raw app screenshots (no Koubou framing), named for the page that uses them. large: captures and renders shown at or near full width, kept at up to 2400 pixels. props: art a landing page plays with, as glob patterns, numbered in order. frames: Apple device bezels from Koubou's frame cache, shared by every app.",
+  "_comment": "Where scripts/import-app.py finds each app's copy and art. Paths are relative to the app's -assets worktree, beside this repo, unless noted. captures: raw app screenshots (no Koubou framing), named for the page that uses them. large: captures and renders shown at or near full width, kept at up to 2400 pixels. press: art the press page offers for download, screenshots at full size and files, such as a clip, copied as they are; the App Store icon comes along at 1024 pixels. props: art a landing page plays with, as glob patterns, numbered in order. frames: Apple device bezels from Koubou's frame cache, shared by every app.",
   "discboard": {
     "repo": "Discboard",
     "assets": "Discboard-assets",
@@ -17,6 +17,14 @@
       "iphone-quiet-hours": "Screenshots/iPhone_04_QuietHours_Dark.png",
       "iphone-road-trip": "Screenshots/iPhone_06_RoadTrip_Dark.png",
       "ipad-gravity": "Screenshots/iPad_01_Gravity_Dark.png"
+    },
+    "press": {
+      "screenshots": {
+        "iphone-gravity": "Screenshots/iPhone_01_Gravity_Dark.png",
+        "iphone-neon-bloom": "Screenshots/iPhone_03_NeonBloom_Dark.png",
+        "ipad-full-player": "Screenshots/iPad_08_FullPlayer_Dark.png",
+        "mac-road-trip": "Screenshots/macOS_06_RoadTrip_Light.png"
+      }
     },
     "props": {
       "_comment": "Public-domain paintings Discboard's screenshots use as fake album covers (AppStore/templates/covers/SOURCES.md). The Crate Dig set (m5wtuy) is left out: it holds the Botticelli nude, kept out of marketing for a 4+ rating.",

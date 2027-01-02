@@ -10,7 +10,7 @@ scripts/app-sources.json) and writes:
 
     src/content/listings/<slug>.json   subtitle, promotional text, description blocks
     src/content/releases/<slug>.json   shipped App Store versions and their What's New
-    src/assets/apps/<slug>/            icon, link-preview image, captures/, large/, props/
+    src/assets/apps/<slug>/            icon, link-preview image, captures/, large/, press/, props/
     src/assets/frames/                 Apple device bezels, from Koubou's frame cache
     public/fonts/<slug>/               the app's brand typeface and its license
 
@@ -151,12 +151,12 @@ def longest_side(path):
     return max(sizes)
 
 
-def resize(source, target, longest):
+def resize(source, target, longest, quality=85):
     """Shrink to at most `longest` pixels on the long side, as JPEG. Never enlarges."""
     target.parent.mkdir(parents=True, exist_ok=True)
     longest = min(longest, longest_side(source))
     result = subprocess.run(
-        ["sips", "-Z", str(longest), "-s", "format", "jpeg", "-s", "formatOptions", "85", str(source), "--out", str(target)],
+        ["sips", "-Z", str(longest), "-s", "format", "jpeg", "-s", "formatOptions", str(quality), str(source), "--out", str(target)],
         capture_output=True, text=True,
     )
     # sips can warn and still exit 0 on a file it can't read, so check the output too.
@@ -202,7 +202,8 @@ def main():
     # The icon as the App Store shows it, rendered by Apple, when the app is live.
     # Icon Composer bundles hold layers, not a flat image, so this is the
     # reliable source; an app not on the store yet uses its configured file.
-    icon_url = live.get("artworkUrl512", "").replace("512x512bb", "1024x1024bb")
+    icon_url = re.sub(r"512x512bb\.\w+$", "1024x1024bb.png", live.get("artworkUrl512", ""))
+    press = config.get("press", {})
     if icon_url:
         downloaded = art / "icon-source.png"
         art.mkdir(parents=True, exist_ok=True)
@@ -211,7 +212,12 @@ def main():
                 fail(f"icon download returned HTTP {response.status} for {icon_url}")
             downloaded.write_bytes(response.read())
         resize(downloaded, art / "icon.jpg", 512)
-        downloaded.unlink()
+        if press:
+            # The press page offers the same icon at its full size.
+            (art / "press").mkdir(exist_ok=True)
+            downloaded.rename(art / "press/icon.png")
+        else:
+            downloaded.unlink()
     else:
         resize(assets / config["icon"], art / "icon.jpg", 512)
     resize(assets / config["ogImage"], art / "og.jpg", 1600)
@@ -222,6 +228,19 @@ def main():
     for name, relative in config.get("large", {}).items():
         resize(assets / relative, art / "large" / f"{name}.jpg", 2400)
     print(f"wrote {len(config.get('large', {}))} large images to {(art / 'large').relative_to(SITE)}")
+    # Art the press page offers for download: screenshots at their full size, and
+    # anything that isn't a screenshot, such as a clip, byte for byte.
+    for name, relative in press.get("screenshots", {}).items():
+        resize(assets / relative, art / "press" / f"{name}.jpg", sys.maxsize, quality=92)
+    for name, relative in press.get("files", {}).items():
+        source = assets / relative
+        if not source.exists():
+            fail(f"press.files.{name}: {source} not found")
+        target = art / "press" / f"{name}{source.suffix.lower()}"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+    if press:
+        print(f"wrote {len(press.get('screenshots', {})) + len(press.get('files', {}))} press files to {(art / 'press').relative_to(SITE)}")
     for group, patterns in config.get("props", {}).items():
         if group.startswith("_"):
             continue

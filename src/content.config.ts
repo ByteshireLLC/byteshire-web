@@ -38,7 +38,7 @@ const apps = defineCollection({
         z
           .string()
           .regex(/^[a-z]+$/)
-          .refine((channel) => !["support", "whats-new"].includes(channel), "that name is taken by an app page"),
+          .refine((channel) => !["support", "whats-new", "press"].includes(channel), "that name is taken by an app page"),
         z.string(),
       )
       .default({}),

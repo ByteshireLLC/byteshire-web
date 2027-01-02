@@ -7,11 +7,13 @@
 #
 # Why they matter: the legal pages are linked from App Store listings and the
 # apps' paywalls; the campaign short links are in live social posts and bios;
+# Apple's featuring nomination and press emails link to the press page;
 # the board file and wallpaper are downloaded by the Discboard app; the
 # association file powers Discboard's Universal Links for /discboards/*, /b/* and /share.
 
 / page
 /discboard/ page
+/discboard/press/ page
 /discboard/support/ page
 /discboard/whats-new/ page
 /discboard/whats-new/rss.xml file

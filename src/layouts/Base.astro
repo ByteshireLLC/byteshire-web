@@ -9,7 +9,8 @@ interface Props {
   // The app this page belongs to. Its brand, when it has one, dresses the whole
   // page, and its header and footer replace the studio's (SPEC › Principles).
   app?: CollectionEntry<"apps">;
-  smartAppBanner?: { appId: string; argument?: string };
+  // False for a page that shouldn't send people to the App Store.
+  smartAppBanner?: { appId: string; argument?: string } | false;
   ogImage?: string;
 }
 
